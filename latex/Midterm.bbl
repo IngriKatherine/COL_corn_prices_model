@@ -1,0 +1,1565 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global}
+    \entry{beltran_multivariate_2026}{article}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=09b0fb992e42c9c333fe36ff0913eb23}{%
+           family={Beltran},
+           familyi={B\bibinitperiod},
+           given={Adelaida\bibnamedelima Ojeda},
+           giveni={A\bibinitperiod\bibinitdelim O\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b0dddaad2312d05f7003ce44ddf5805c}{%
+           family={Suaza-Medina},
+           familyi={S\bibinithyphendelim M\bibinitperiod},
+           given={Mario\bibnamedelima E.},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7f109604a804cb4449d0cf80570af895}{%
+           family={Zarazaga-Soria},
+           familyi={Z\bibinithyphendelim S\bibinitperiod},
+           given={F.\bibnamedelimi Javier},
+           giveni={F\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1ced34ed907a9806d7d00d83654cf870}{%
+           family={De-La-Hoz-Franco},
+           familyi={D\bibinithyphendelim L\bibinithyphendelim H\bibinithyphendelim F\bibinitperiod},
+           given={Emiro},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1d71aaf17dec51eb9f5457a4d62736b3}{%
+           family={Escorcia-Gutierrez},
+           familyi={E\bibinithyphendelim G\bibinitperiod},
+           given={José},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{c278683775c9789540ba62f9578fde59}
+      \strng{fullhash}{f5502f597d7017c7eeeb1e4c1fe2c29f}
+      \strng{bibnamehash}{f5502f597d7017c7eeeb1e4c1fe2c29f}
+      \strng{authorbibnamehash}{f5502f597d7017c7eeeb1e4c1fe2c29f}
+      \strng{authornamehash}{c278683775c9789540ba62f9578fde59}
+      \strng{authorfullhash}{f5502f597d7017c7eeeb1e4c1fe2c29f}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{09574174}
+      \field{journaltitle}{Expert Systems with Applications}
+      \field{month}{3}
+      \field{title}{Multivariate integration of time series with {ML} for corn price forecasting in {Colombia}}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{299}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \field{pages}{129822}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.eswa.2025.129822
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0957417425034372
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0957417425034372
+      \endverb
+    \endentry
+    \entry{challet_google_2014}{misc}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=82d4ae41a7f2a5436975f7abdc034bc8}{%
+           family={Challet},
+           familyi={C\bibinitperiod},
+           given={Damien},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e96f94d31d9a96c2b41f271a27379372}{%
+           family={Ayed},
+           familyi={A\bibinitperiod},
+           given={Ahmed\bibnamedelimb Bel\bibnamedelima Hadj},
+           giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{fullhash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{bibnamehash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{authorbibnamehash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{authornamehash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{authorfullhash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Using non-linear machine learning methods and a proper backtest procedure, we critically examine the claim that Google Trends can predict future price returns. We first review the many potential biases that may influence backtests with this kind of data positively, the choice of keywords being by far the greatest culprit. We then argue that the real question is whether such data contain more predictability than price returns themselves: our backtest yields a performance of about 17bps per week which only weakly depends on the kind of data on which predictors are based, i.e. either past price returns or Google Trends data, or both.}
+      \field{note}{Version Number: 1}
+      \field{title}{Do {Google} {Trend} data contain more predictability than price returns?}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2014}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.48550/ARXIV.1403.1715
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1403.1715
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1403.1715
+      \endverb
+      \keyw{FOS: Economics and business,FOS: Physical sciences,Physics and Society (physics.soc-ph),Trading and Market Microstructure (q-fin.TR)}
+    \endentry
+    \entry{departamento_administrativo_nacional_de_estadistica_dane_indice_nodate}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=90640cd1397af437eded0413d714d6a8}{%
+           family={{Departamento Administrativo Nacional de Estadística (DANE)}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{fullhash}{90640cd1397af437eded0413d714d6a8}
+      \strng{bibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorbibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authornamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorfullhash}{90640cd1397af437eded0413d714d6a8}
+      \field{extraname}{1}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Índice de {Precios} al {Consumidor} ({IPC}) base 2018=100}
+      \verb{urlraw}
+      \verb https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc
+      \endverb
+      \verb{url}
+      \verb https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc
+      \endverb
+    \endentry
+    \entry{departamento_administrativo_nacional_de_estadistica_dane_mgn2018_2018}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=90640cd1397af437eded0413d714d6a8}{%
+           family={{Departamento Administrativo Nacional de Estadística (DANE)}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Geoportal}%
+      }
+      \strng{namehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{fullhash}{90640cd1397af437eded0413d714d6a8}
+      \strng{bibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorbibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authornamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorfullhash}{90640cd1397af437eded0413d714d6a8}
+      \field{extraname}{2}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{MGN2018} {Integrado} con {CNPV2018}, nivel de {Departamento}}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://www.dane.gov.co/files/geoportal-provisional/
+      \endverb
+      \verb{url}
+      \verb https://www.dane.gov.co/files/geoportal-provisional/
+      \endverb
+    \endentry
+    \entry{departamento_administrativo_nacional_de_estadistica_dane_indice_2026}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=90640cd1397af437eded0413d714d6a8}{%
+           family={{Departamento Administrativo Nacional de Estadística (DANE)}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{fullhash}{90640cd1397af437eded0413d714d6a8}
+      \strng{bibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorbibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authornamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorfullhash}{90640cd1397af437eded0413d714d6a8}
+      \field{extraname}{3}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Índice de {Precios} al {Consumidor} ({IPC}) {Boletín} técnico}
+      \field{type}{techreport}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica
+      \endverb
+      \verb{url}
+      \verb https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica
+      \endverb
+    \endentry
+    \entry{gerencia_corporativa_de_analitica_e_inteligencia_de_negocios_alisis_2023}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=5d77e8b192f5f46036e7337efeab2224}{%
+           family={{Gerencia Corporativa de Analítica e Inteligencia de Negocios}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Bolsa Mercantil De Colombia}%
+      }
+      \strng{namehash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{fullhash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{bibnamehash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{authorbibnamehash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{authornamehash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{authorfullhash}{5d77e8b192f5f46036e7337efeab2224}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ANÁLISIS} {DE} {PRODUCTO} {MAÍZ}}
+      \field{type}{techreport}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.bolsamercantil.com.co/sites/default/files/2023-12/Analisis_de_producto_Maiz_2023.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.bolsamercantil.com.co/sites/default/files/2023-12/Analisis_de_producto_Maiz_2023.pdf
+      \endverb
+    \endentry
+    \entry{google_news_initiative_google_nodate}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0b8bae772ee1ef898739b711515d2b21}{%
+           family={{Google News Initiative}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{fullhash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{bibnamehash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{authorbibnamehash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{authornamehash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{authorfullhash}{0b8bae772ee1ef898739b711515d2b21}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Google {Trends}: {Understanding} the data}
+      \verb{urlraw}
+      \verb https://newsinitiative.withgoogle.com/resources/trainings/google-trends-understanding-the-data/
+      \endverb
+      \verb{url}
+      \verb https://newsinitiative.withgoogle.com/resources/trainings/google-trends-understanding-the-data/
+      \endverb
+    \endentry
+    \entry{google_trends_protest_nodate}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=c0d71e6d420365bd1c2c7176d6bc49c1}{%
+           family={{Google Trends}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{fullhash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{bibnamehash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{authorbibnamehash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{authornamehash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{authorfullhash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{"{Protest}" topic}
+      \verb{urlraw}
+      \verb https://trends.google.com/explore?q=%2Fm%2F01nd_n&date=all&geo=CO
+      \endverb
+      \verb{url}
+      \verb https://trends.google.com/explore?q=%2Fm%2F01nd_n&date=all&geo=CO
+      \endverb
+    \endentry
+    \entry{instituto_de_hidrologia_meteorologia_y_estudios_ambientales_ideam_hoja_2024}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8e2e6780b3a8318390319ba21d09517f}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{fullhash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{bibnamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authorbibnamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authornamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authorfullhash}{8e2e6780b3a8318390319ba21d09517f}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Hoja metodológica del indicador temperatura máxima ({Versión} 1.2). {Sistema} de {Indicadores} {Ambientales} de {Colombia}.}
+      \field{type}{techreport}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://bart.ideam.gov.co/indiecosistemas/ind/clima/hm/HM_temperatura_maxima_aire.pdf
+      \endverb
+      \verb{url}
+      \verb https://bart.ideam.gov.co/indiecosistemas/ind/clima/hm/HM_temperatura_maxima_aire.pdf
+      \endverb
+    \endentry
+    \entry{instituto_de_hidrologia_meteorologia_y_estudios_ambientales_ideam_temperatura_2024}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8e2e6780b3a8318390319ba21d09517f}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cubo de Datos}%
+      }
+      \strng{namehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{fullhash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{bibnamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authorbibnamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authornamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authorfullhash}{8e2e6780b3a8318390319ba21d09517f}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Temperatura maxima del aire}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://bart.ideam.gov.co/meteorologia/DATOS/Cubo%20de%20Datos/2.%20Temperatura%20maxima%20del%20aire/
+      \endverb
+      \verb{url}
+      \verb https://bart.ideam.gov.co/meteorologia/DATOS/Cubo%20de%20Datos/2.%20Temperatura%20maxima%20del%20aire/
+      \endverb
+    \endentry
+    \entry{jin_forecasting_2024}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f879582c30ccc676524696aa4c173899}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Bingzi},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5d6e9210d367b99892a4f32e37fd8815}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Xiaojie},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{fullhash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{bibnamehash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{authorbibnamehash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{authornamehash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{authorfullhash}{2a83508fc199e6b2791db2d411d294df}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0941-0643, 1433-3058}
+      \field{journaltitle}{Neural Computing and Applications}
+      \field{month}{5}
+      \field{number}{15}
+      \field{title}{Forecasting wholesale prices of yellow corn through the {Gaussian} process regression}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{36}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \field{pages}{8693\bibrangedash 8710}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1007/s00521-024-09531-2
+      \endverb
+      \verb{urlraw}
+      \verb https://link.springer.com/10.1007/s00521-024-09531-2
+      \endverb
+      \verb{url}
+      \verb https://link.springer.com/10.1007/s00521-024-09531-2
+      \endverb
+    \endentry
+    \entry{luo_food_2021}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=a5b2a12b95851ba5859cd813707c50b7}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Pengfei},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=77c3c1c5f830890ebc94aceaa6fa35de}{%
+           family={Tanaka},
+           familyi={T\bibinitperiod},
+           given={Tetsuji},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{fullhash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{bibnamehash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{authorbibnamehash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{authornamehash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{authorfullhash}{cb734b166da475bf6cfdbf0085366335}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Agricultural trade liberalization and protecting domestic markets encompass conflicting policy goals. Even though after the food crisis in 2008, national governments of food-deficit nations aimed at reducing food supply dependency on external markets, no research has assessed the impacts of food import reliance on price or price volatility transmissions to local markets. We constructed a dynamic conditional correlation (DCC)–generalized autoregressive conditional heteroscedasticity (GARCH) model to examine whether wheat import dependency could make a country vulnerable to overseas shocks by analyzing the inter-relationships between the international wheat price and retail wheat flour prices in 10 net importing countries over the sample period from January 2005 to December 2019. It was found that retail price volatility in each region was positively correlated with international price volatility for most of the period concerned. We also discovered that external dependency could significantly protect the domestic market from the global one, implying that lowering wheat dependency on foreign markets improves “stability” and “availability” of food security without sacrificing “utilization”, but it may aggravate “access”.}
+      \field{issn}{2304-8158}
+      \field{journaltitle}{Foods}
+      \field{month}{7}
+      \field{number}{8}
+      \field{shorttitle}{Food {Import} {Dependency} and {National} {Food} {Security}}
+      \field{title}{Food {Import} {Dependency} and {National} {Food} {Security}: {A} {Price} {Transmission} {Analysis} for the {Wheat} {Sector}}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{10}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \field{pages}{1715}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/foods10081715
+      \endverb
+      \verb{urlraw}
+      \verb https://www.mdpi.com/2304-8158/10/8/1715
+      \endverb
+      \verb{url}
+      \verb https://www.mdpi.com/2304-8158/10/8/1715
+      \endverb
+    \endentry
+    \entry{mohanty_agricultural_2023}{article}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fdb87ee0a1159d39905143513c6d45b8}{%
+           family={Mohanty},
+           familyi={M\bibinitperiod},
+           given={Manas\bibnamedelima Kumar},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4aab84dd0f69a17ca0e3983b5e3a0e46}{%
+           family={Thakurta},
+           familyi={T\bibinitperiod},
+           given={Parag\bibnamedelimb Kumar\bibnamedelima Guha},
+           giveni={P\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7a13c3ebff8f6338901e8c565d52a03d}{%
+           family={Kar},
+           familyi={K\bibinitperiod},
+           given={Samarjit},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{1e74481601793b259b8a8cce947bf5d2}
+      \strng{fullhash}{3ac0655406b485d35a978331c19103e6}
+      \strng{bibnamehash}{3ac0655406b485d35a978331c19103e6}
+      \strng{authorbibnamehash}{3ac0655406b485d35a978331c19103e6}
+      \strng{authornamehash}{1e74481601793b259b8a8cce947bf5d2}
+      \strng{authorfullhash}{3ac0655406b485d35a978331c19103e6}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{0941-0643, 1433-3058}
+      \field{journaltitle}{Neural Computing and Applications}
+      \field{month}{7}
+      \field{number}{20}
+      \field{shorttitle}{Agricultural commodity price prediction model}
+      \field{title}{Agricultural commodity price prediction model: a machine learning framework}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{35}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \field{pages}{15109\bibrangedash 15128}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1007/s00521-023-08528-7
+      \endverb
+      \verb{urlraw}
+      \verb https://link.springer.com/10.1007/s00521-023-08528-7
+      \endverb
+      \verb{url}
+      \verb https://link.springer.com/10.1007/s00521-023-08528-7
+      \endverb
+    \endentry
+    \entry{sediyono_integrated_2025}{article}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=3f96c0386fed4f2e99d9c71a91636e2d}{%
+           family={Sediyono},
+           familyi={S\bibinitperiod},
+           given={Eko},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3edc94dbcc645445ab5f059b7714b85f}{%
+           family={Hartomo},
+           familyi={H\bibinitperiod},
+           given={Kristoko\bibnamedelima Dwi},
+           giveni={K\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=34ca21219fd08ccd15df8a0e3bc7d22e}{%
+           family={Arthur},
+           familyi={A\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f1ad0d12ec7334f6b0acc6d9f7ce3c18}{%
+           family={Utami},
+           familyi={U\bibinitperiod},
+           given={Intiyas},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e00d479d3879587dfd7d048edb65839d}{%
+           family={Prabowo},
+           familyi={P\bibinitperiod},
+           given={Ronny},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bf02e48af20e9e09bbf3acc15c1042c5}{%
+           family={Chiong},
+           familyi={C\bibinitperiod},
+           given={Raymond},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{0b85f8fc9f41b528372634efc02084a6}
+      \strng{fullhash}{bf02ad86f6b3601ee75a68dd5d6550ba}
+      \strng{bibnamehash}{bf02ad86f6b3601ee75a68dd5d6550ba}
+      \strng{authorbibnamehash}{bf02ad86f6b3601ee75a68dd5d6550ba}
+      \strng{authornamehash}{0b85f8fc9f41b528372634efc02084a6}
+      \strng{authorfullhash}{bf02ad86f6b3601ee75a68dd5d6550ba}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{26661543}
+      \field{journaltitle}{Journal of Agriculture and Food Research}
+      \field{month}{8}
+      \field{title}{An integrated framework for multi-commodity agricultural price forecasting and anomaly detection using attention-boosted models}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{22}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \field{pages}{102021}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.jafr.2025.102021
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S2666154325003928
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S2666154325003928
+      \endverb
+    \endentry
+    \entry{us_census_bureau_usa_nodate}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fb461c0c6976b357452502c0cb338c70}{%
+           family={{U.S. Census Bureau}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{fullhash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{bibnamehash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{authorbibnamehash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{authornamehash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{authorfullhash}{fb461c0c6976b357452502c0cb338c70}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{USA} {Trade}® {Online}}
+      \verb{urlraw}
+      \verb https://usatrade.census.gov/
+      \endverb
+      \verb{url}
+      \verb https://usatrade.census.gov/
+      \endverb
+    \endentry
+    \entry{wang_climate_2023}{article}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=0293d64e2ed454463ecc69aa23a096cb}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Zilin},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f289853a83075ad991b8e1ba4b6a4156}{%
+           family={French},
+           familyi={F\bibinitperiod},
+           given={Niamh},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e370d58e894a1fb2fc15356e91c70572}{%
+           family={James},
+           familyi={J\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4190e114360bb8586d6b7e2e2f827a4b}{%
+           family={Schillaci},
+           familyi={S\bibinitperiod},
+           given={Calogero},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6dd6711a07a10551ceb84e234ddad66a}{%
+           family={Chan},
+           familyi={C\bibinitperiod},
+           given={Faith},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cbad646771823011fca1cc79aef67f8a}{%
+           family={Feng},
+           familyi={F\bibinitperiod},
+           given={Meili},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=890ffd3ca91295544a9ea9d656a10e7c}{%
+           family={Lipani},
+           familyi={L\bibinitperiod},
+           given={Aldo},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{ec7c8e0138801ecc856ddd6c9a3d4b05}
+      \strng{fullhash}{f7a756da28cb9fdc9ca89b38c0b709c1}
+      \strng{bibnamehash}{f7a756da28cb9fdc9ca89b38c0b709c1}
+      \strng{authorbibnamehash}{f7a756da28cb9fdc9ca89b38c0b709c1}
+      \strng{authornamehash}{ec7c8e0138801ecc856ddd6c9a3d4b05}
+      \strng{authorfullhash}{f7a756da28cb9fdc9ca89b38c0b709c1}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Abstract Background Grain commodities are important to people's daily lives and their fluctuations can cause instability for households. Accurate prediction of grain prices can improve food and social security. Methods \& Materials This study proposes a hybrid Long Short‐Term Memory (LSTM)‐Convolutional Neural Network (CNN) model to forecast weekly oat, corn, soybean and wheat prices in the United States market. The LSTM‐CNN is a multivariate model that uses weather data, macroeconomic data, commodities grain prices and snow factors, including Snow Water Equivalent (SWE), snowfall and snow depth, to make multistep ahead forecasts. Results Of all the features, the snow factor is used for the first time for commodity price forecasting. We used the LSTM‐CNN model to evaluate the 5, 10, 15 and 20 weeks ahead forecasting and this hybrid model had the lowest Mean Squared Error (MSE) at 5, 10 and 15 weeks ahead of prediction. In addition, Shapley values were calculated to analyse the feature contribution of the LSTM‐CNN model when forecasting the testing set. Based on the feature contribution, SWE ranked third, fifth and seventh in feature importance in the 5‐week ahead forecast for corn, oats and wheat, respectively, and 7–8 places higher than total precipitation, indicating the potential use of SWE in grain price forecasting. Conclusion The hybrid multivariate LSTM‐CNN model outperformed other models and the newly involved climate data, SWE, showed the research potential of using snow as an input variable to predict grain prices over a multistep ahead time horizon.}
+      \field{issn}{2767-035X, 2767-035X}
+      \field{journaltitle}{Journal of Sustainable Agriculture and Environment}
+      \field{month}{9}
+      \field{number}{3}
+      \field{title}{Climate and environmental data contribute to the prediction of grain commodity prices using deep learning}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{2}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \field{pages}{251\bibrangedash 265}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1002/sae2.12041
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/sae2.12041
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/sae2.12041
+      \endverb
+    \endentry
+    \entry{williamson_domestic_1990}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ca7e13e8adf9db5f96d8021f20522b6c}{%
+           family={Williamson},
+           familyi={W\bibinitperiod},
+           given={Peter\bibnamedelima J.},
+           giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{fullhash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{bibnamehash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{authorbibnamehash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{authornamehash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{authorfullhash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0003-6846, 1466-4283}
+      \field{journaltitle}{Applied Economics}
+      \field{month}{2}
+      \field{number}{2}
+      \field{title}{Domestic pricing under import threat}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{22}
+      \field{year}{1990}
+      \field{urldateera}{ce}
+      \field{pages}{221\bibrangedash 235}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1080/00036849000000064
+      \endverb
+      \verb{urlraw}
+      \verb https://www.tandfonline.com/doi/full/10.1080/00036849000000064
+      \endverb
+      \verb{url}
+      \verb https://www.tandfonline.com/doi/full/10.1080/00036849000000064
+      \endverb
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global}
+    \entry{beltran_multivariate_2026}{article}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=09b0fb992e42c9c333fe36ff0913eb23}{%
+           family={Beltran},
+           familyi={B\bibinitperiod},
+           given={Adelaida\bibnamedelima Ojeda},
+           giveni={A\bibinitperiod\bibinitdelim O\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b0dddaad2312d05f7003ce44ddf5805c}{%
+           family={Suaza-Medina},
+           familyi={S\bibinithyphendelim M\bibinitperiod},
+           given={Mario\bibnamedelima E.},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7f109604a804cb4449d0cf80570af895}{%
+           family={Zarazaga-Soria},
+           familyi={Z\bibinithyphendelim S\bibinitperiod},
+           given={F.\bibnamedelimi Javier},
+           giveni={F\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1ced34ed907a9806d7d00d83654cf870}{%
+           family={De-La-Hoz-Franco},
+           familyi={D\bibinithyphendelim L\bibinithyphendelim H\bibinithyphendelim F\bibinitperiod},
+           given={Emiro},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1d71aaf17dec51eb9f5457a4d62736b3}{%
+           family={Escorcia-Gutierrez},
+           familyi={E\bibinithyphendelim G\bibinitperiod},
+           given={José},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{c278683775c9789540ba62f9578fde59}
+      \strng{fullhash}{f5502f597d7017c7eeeb1e4c1fe2c29f}
+      \strng{bibnamehash}{f5502f597d7017c7eeeb1e4c1fe2c29f}
+      \strng{authorbibnamehash}{f5502f597d7017c7eeeb1e4c1fe2c29f}
+      \strng{authornamehash}{c278683775c9789540ba62f9578fde59}
+      \strng{authorfullhash}{f5502f597d7017c7eeeb1e4c1fe2c29f}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{09574174}
+      \field{journaltitle}{Expert Systems with Applications}
+      \field{month}{3}
+      \field{title}{Multivariate integration of time series with {ML} for corn price forecasting in {Colombia}}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{299}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \field{pages}{129822}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.eswa.2025.129822
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0957417425034372
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0957417425034372
+      \endverb
+    \endentry
+    \entry{challet_google_2014}{misc}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=82d4ae41a7f2a5436975f7abdc034bc8}{%
+           family={Challet},
+           familyi={C\bibinitperiod},
+           given={Damien},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e96f94d31d9a96c2b41f271a27379372}{%
+           family={Ayed},
+           familyi={A\bibinitperiod},
+           given={Ahmed\bibnamedelimb Bel\bibnamedelima Hadj},
+           giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{fullhash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{bibnamehash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{authorbibnamehash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{authornamehash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \strng{authorfullhash}{9bf3d3e6fcf7be982b99b61770daef3f}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Using non-linear machine learning methods and a proper backtest procedure, we critically examine the claim that Google Trends can predict future price returns. We first review the many potential biases that may influence backtests with this kind of data positively, the choice of keywords being by far the greatest culprit. We then argue that the real question is whether such data contain more predictability than price returns themselves: our backtest yields a performance of about 17bps per week which only weakly depends on the kind of data on which predictors are based, i.e. either past price returns or Google Trends data, or both.}
+      \field{note}{Version Number: 1}
+      \field{title}{Do {Google} {Trend} data contain more predictability than price returns?}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2014}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.48550/ARXIV.1403.1715
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1403.1715
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1403.1715
+      \endverb
+      \keyw{FOS: Economics and business,FOS: Physical sciences,Physics and Society (physics.soc-ph),Trading and Market Microstructure (q-fin.TR)}
+    \endentry
+    \entry{departamento_administrativo_nacional_de_estadistica_dane_indice_nodate}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=90640cd1397af437eded0413d714d6a8}{%
+           family={{Departamento Administrativo Nacional de Estadística (DANE)}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{fullhash}{90640cd1397af437eded0413d714d6a8}
+      \strng{bibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorbibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authornamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorfullhash}{90640cd1397af437eded0413d714d6a8}
+      \field{extraname}{1}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Índice de {Precios} al {Consumidor} ({IPC}) base 2018=100}
+      \verb{urlraw}
+      \verb https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc
+      \endverb
+      \verb{url}
+      \verb https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc
+      \endverb
+    \endentry
+    \entry{departamento_administrativo_nacional_de_estadistica_dane_mgn2018_2018}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=90640cd1397af437eded0413d714d6a8}{%
+           family={{Departamento Administrativo Nacional de Estadística (DANE)}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Geoportal}%
+      }
+      \strng{namehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{fullhash}{90640cd1397af437eded0413d714d6a8}
+      \strng{bibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorbibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authornamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorfullhash}{90640cd1397af437eded0413d714d6a8}
+      \field{extraname}{2}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{MGN2018} {Integrado} con {CNPV2018}, nivel de {Departamento}}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://www.dane.gov.co/files/geoportal-provisional/
+      \endverb
+      \verb{url}
+      \verb https://www.dane.gov.co/files/geoportal-provisional/
+      \endverb
+    \endentry
+    \entry{departamento_administrativo_nacional_de_estadistica_dane_indice_2026}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=90640cd1397af437eded0413d714d6a8}{%
+           family={{Departamento Administrativo Nacional de Estadística (DANE)}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{fullhash}{90640cd1397af437eded0413d714d6a8}
+      \strng{bibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorbibnamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authornamehash}{90640cd1397af437eded0413d714d6a8}
+      \strng{authorfullhash}{90640cd1397af437eded0413d714d6a8}
+      \field{extraname}{3}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Índice de {Precios} al {Consumidor} ({IPC}) {Boletín} técnico}
+      \field{type}{techreport}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica
+      \endverb
+      \verb{url}
+      \verb https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica
+      \endverb
+    \endentry
+    \entry{gerencia_corporativa_de_analitica_e_inteligencia_de_negocios_alisis_2023}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=5d77e8b192f5f46036e7337efeab2224}{%
+           family={{Gerencia Corporativa de Analítica e Inteligencia de Negocios}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Bolsa Mercantil De Colombia}%
+      }
+      \strng{namehash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{fullhash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{bibnamehash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{authorbibnamehash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{authornamehash}{5d77e8b192f5f46036e7337efeab2224}
+      \strng{authorfullhash}{5d77e8b192f5f46036e7337efeab2224}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ANÁLISIS} {DE} {PRODUCTO} {MAÍZ}}
+      \field{type}{techreport}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.bolsamercantil.com.co/sites/default/files/2023-12/Analisis_de_producto_Maiz_2023.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.bolsamercantil.com.co/sites/default/files/2023-12/Analisis_de_producto_Maiz_2023.pdf
+      \endverb
+    \endentry
+    \entry{google_news_initiative_google_nodate}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0b8bae772ee1ef898739b711515d2b21}{%
+           family={{Google News Initiative}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{fullhash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{bibnamehash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{authorbibnamehash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{authornamehash}{0b8bae772ee1ef898739b711515d2b21}
+      \strng{authorfullhash}{0b8bae772ee1ef898739b711515d2b21}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Google {Trends}: {Understanding} the data}
+      \verb{urlraw}
+      \verb https://newsinitiative.withgoogle.com/resources/trainings/google-trends-understanding-the-data/
+      \endverb
+      \verb{url}
+      \verb https://newsinitiative.withgoogle.com/resources/trainings/google-trends-understanding-the-data/
+      \endverb
+    \endentry
+    \entry{google_trends_protest_nodate}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=c0d71e6d420365bd1c2c7176d6bc49c1}{%
+           family={{Google Trends}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{fullhash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{bibnamehash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{authorbibnamehash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{authornamehash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \strng{authorfullhash}{c0d71e6d420365bd1c2c7176d6bc49c1}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{"{Protest}" topic}
+      \verb{urlraw}
+      \verb https://trends.google.com/explore?q=%2Fm%2F01nd_n&date=all&geo=CO
+      \endverb
+      \verb{url}
+      \verb https://trends.google.com/explore?q=%2Fm%2F01nd_n&date=all&geo=CO
+      \endverb
+    \endentry
+    \entry{instituto_de_hidrologia_meteorologia_y_estudios_ambientales_ideam_hoja_2024}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8e2e6780b3a8318390319ba21d09517f}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{fullhash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{bibnamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authorbibnamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authornamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authorfullhash}{8e2e6780b3a8318390319ba21d09517f}
+      \field{extraname}{1}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Hoja metodológica del indicador temperatura máxima ({Versión} 1.2). {Sistema} de {Indicadores} {Ambientales} de {Colombia}.}
+      \field{type}{techreport}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://bart.ideam.gov.co/indiecosistemas/ind/clima/hm/HM_temperatura_maxima_aire.pdf
+      \endverb
+      \verb{url}
+      \verb https://bart.ideam.gov.co/indiecosistemas/ind/clima/hm/HM_temperatura_maxima_aire.pdf
+      \endverb
+    \endentry
+    \entry{instituto_de_hidrologia_meteorologia_y_estudios_ambientales_ideam_temperatura_2024}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8e2e6780b3a8318390319ba21d09517f}{%
+           family={{Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cubo de Datos}%
+      }
+      \strng{namehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{fullhash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{bibnamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authorbibnamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authornamehash}{8e2e6780b3a8318390319ba21d09517f}
+      \strng{authorfullhash}{8e2e6780b3a8318390319ba21d09517f}
+      \field{extraname}{2}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Temperatura maxima del aire}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://bart.ideam.gov.co/meteorologia/DATOS/Cubo%20de%20Datos/2.%20Temperatura%20maxima%20del%20aire/
+      \endverb
+      \verb{url}
+      \verb https://bart.ideam.gov.co/meteorologia/DATOS/Cubo%20de%20Datos/2.%20Temperatura%20maxima%20del%20aire/
+      \endverb
+    \endentry
+    \entry{jin_forecasting_2024}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f879582c30ccc676524696aa4c173899}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Bingzi},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5d6e9210d367b99892a4f32e37fd8815}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Xiaojie},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{fullhash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{bibnamehash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{authorbibnamehash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{authornamehash}{2a83508fc199e6b2791db2d411d294df}
+      \strng{authorfullhash}{2a83508fc199e6b2791db2d411d294df}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0941-0643, 1433-3058}
+      \field{journaltitle}{Neural Computing and Applications}
+      \field{month}{5}
+      \field{number}{15}
+      \field{title}{Forecasting wholesale prices of yellow corn through the {Gaussian} process regression}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{36}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \field{pages}{8693\bibrangedash 8710}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1007/s00521-024-09531-2
+      \endverb
+      \verb{urlraw}
+      \verb https://link.springer.com/10.1007/s00521-024-09531-2
+      \endverb
+      \verb{url}
+      \verb https://link.springer.com/10.1007/s00521-024-09531-2
+      \endverb
+    \endentry
+    \entry{luo_food_2021}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=a5b2a12b95851ba5859cd813707c50b7}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Pengfei},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=77c3c1c5f830890ebc94aceaa6fa35de}{%
+           family={Tanaka},
+           familyi={T\bibinitperiod},
+           given={Tetsuji},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{fullhash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{bibnamehash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{authorbibnamehash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{authornamehash}{cb734b166da475bf6cfdbf0085366335}
+      \strng{authorfullhash}{cb734b166da475bf6cfdbf0085366335}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Agricultural trade liberalization and protecting domestic markets encompass conflicting policy goals. Even though after the food crisis in 2008, national governments of food-deficit nations aimed at reducing food supply dependency on external markets, no research has assessed the impacts of food import reliance on price or price volatility transmissions to local markets. We constructed a dynamic conditional correlation (DCC)–generalized autoregressive conditional heteroscedasticity (GARCH) model to examine whether wheat import dependency could make a country vulnerable to overseas shocks by analyzing the inter-relationships between the international wheat price and retail wheat flour prices in 10 net importing countries over the sample period from January 2005 to December 2019. It was found that retail price volatility in each region was positively correlated with international price volatility for most of the period concerned. We also discovered that external dependency could significantly protect the domestic market from the global one, implying that lowering wheat dependency on foreign markets improves “stability” and “availability” of food security without sacrificing “utilization”, but it may aggravate “access”.}
+      \field{issn}{2304-8158}
+      \field{journaltitle}{Foods}
+      \field{month}{7}
+      \field{number}{8}
+      \field{shorttitle}{Food {Import} {Dependency} and {National} {Food} {Security}}
+      \field{title}{Food {Import} {Dependency} and {National} {Food} {Security}: {A} {Price} {Transmission} {Analysis} for the {Wheat} {Sector}}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{10}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \field{pages}{1715}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/foods10081715
+      \endverb
+      \verb{urlraw}
+      \verb https://www.mdpi.com/2304-8158/10/8/1715
+      \endverb
+      \verb{url}
+      \verb https://www.mdpi.com/2304-8158/10/8/1715
+      \endverb
+    \endentry
+    \entry{mohanty_agricultural_2023}{article}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=fdb87ee0a1159d39905143513c6d45b8}{%
+           family={Mohanty},
+           familyi={M\bibinitperiod},
+           given={Manas\bibnamedelima Kumar},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4aab84dd0f69a17ca0e3983b5e3a0e46}{%
+           family={Thakurta},
+           familyi={T\bibinitperiod},
+           given={Parag\bibnamedelimb Kumar\bibnamedelima Guha},
+           giveni={P\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7a13c3ebff8f6338901e8c565d52a03d}{%
+           family={Kar},
+           familyi={K\bibinitperiod},
+           given={Samarjit},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{1e74481601793b259b8a8cce947bf5d2}
+      \strng{fullhash}{3ac0655406b485d35a978331c19103e6}
+      \strng{bibnamehash}{3ac0655406b485d35a978331c19103e6}
+      \strng{authorbibnamehash}{3ac0655406b485d35a978331c19103e6}
+      \strng{authornamehash}{1e74481601793b259b8a8cce947bf5d2}
+      \strng{authorfullhash}{3ac0655406b485d35a978331c19103e6}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{0941-0643, 1433-3058}
+      \field{journaltitle}{Neural Computing and Applications}
+      \field{month}{7}
+      \field{number}{20}
+      \field{shorttitle}{Agricultural commodity price prediction model}
+      \field{title}{Agricultural commodity price prediction model: a machine learning framework}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{35}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \field{pages}{15109\bibrangedash 15128}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1007/s00521-023-08528-7
+      \endverb
+      \verb{urlraw}
+      \verb https://link.springer.com/10.1007/s00521-023-08528-7
+      \endverb
+      \verb{url}
+      \verb https://link.springer.com/10.1007/s00521-023-08528-7
+      \endverb
+    \endentry
+    \entry{sediyono_integrated_2025}{article}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=3f96c0386fed4f2e99d9c71a91636e2d}{%
+           family={Sediyono},
+           familyi={S\bibinitperiod},
+           given={Eko},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3edc94dbcc645445ab5f059b7714b85f}{%
+           family={Hartomo},
+           familyi={H\bibinitperiod},
+           given={Kristoko\bibnamedelima Dwi},
+           giveni={K\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=34ca21219fd08ccd15df8a0e3bc7d22e}{%
+           family={Arthur},
+           familyi={A\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f1ad0d12ec7334f6b0acc6d9f7ce3c18}{%
+           family={Utami},
+           familyi={U\bibinitperiod},
+           given={Intiyas},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e00d479d3879587dfd7d048edb65839d}{%
+           family={Prabowo},
+           familyi={P\bibinitperiod},
+           given={Ronny},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bf02e48af20e9e09bbf3acc15c1042c5}{%
+           family={Chiong},
+           familyi={C\bibinitperiod},
+           given={Raymond},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{0b85f8fc9f41b528372634efc02084a6}
+      \strng{fullhash}{bf02ad86f6b3601ee75a68dd5d6550ba}
+      \strng{bibnamehash}{bf02ad86f6b3601ee75a68dd5d6550ba}
+      \strng{authorbibnamehash}{bf02ad86f6b3601ee75a68dd5d6550ba}
+      \strng{authornamehash}{0b85f8fc9f41b528372634efc02084a6}
+      \strng{authorfullhash}{bf02ad86f6b3601ee75a68dd5d6550ba}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{26661543}
+      \field{journaltitle}{Journal of Agriculture and Food Research}
+      \field{month}{8}
+      \field{title}{An integrated framework for multi-commodity agricultural price forecasting and anomaly detection using attention-boosted models}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{22}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \field{pages}{102021}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.jafr.2025.102021
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S2666154325003928
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S2666154325003928
+      \endverb
+    \endentry
+    \entry{us_census_bureau_usa_nodate}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fb461c0c6976b357452502c0cb338c70}{%
+           family={{U.S. Census Bureau}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{fullhash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{bibnamehash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{authorbibnamehash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{authornamehash}{fb461c0c6976b357452502c0cb338c70}
+      \strng{authorfullhash}{fb461c0c6976b357452502c0cb338c70}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{labeldatesource}{nodate}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{USA} {Trade}® {Online}}
+      \verb{urlraw}
+      \verb https://usatrade.census.gov/
+      \endverb
+      \verb{url}
+      \verb https://usatrade.census.gov/
+      \endverb
+    \endentry
+    \entry{wang_climate_2023}{article}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=0293d64e2ed454463ecc69aa23a096cb}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Zilin},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f289853a83075ad991b8e1ba4b6a4156}{%
+           family={French},
+           familyi={F\bibinitperiod},
+           given={Niamh},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e370d58e894a1fb2fc15356e91c70572}{%
+           family={James},
+           familyi={J\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4190e114360bb8586d6b7e2e2f827a4b}{%
+           family={Schillaci},
+           familyi={S\bibinitperiod},
+           given={Calogero},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6dd6711a07a10551ceb84e234ddad66a}{%
+           family={Chan},
+           familyi={C\bibinitperiod},
+           given={Faith},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cbad646771823011fca1cc79aef67f8a}{%
+           family={Feng},
+           familyi={F\bibinitperiod},
+           given={Meili},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=890ffd3ca91295544a9ea9d656a10e7c}{%
+           family={Lipani},
+           familyi={L\bibinitperiod},
+           given={Aldo},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{ec7c8e0138801ecc856ddd6c9a3d4b05}
+      \strng{fullhash}{f7a756da28cb9fdc9ca89b38c0b709c1}
+      \strng{bibnamehash}{f7a756da28cb9fdc9ca89b38c0b709c1}
+      \strng{authorbibnamehash}{f7a756da28cb9fdc9ca89b38c0b709c1}
+      \strng{authornamehash}{ec7c8e0138801ecc856ddd6c9a3d4b05}
+      \strng{authorfullhash}{f7a756da28cb9fdc9ca89b38c0b709c1}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Abstract Background Grain commodities are important to people's daily lives and their fluctuations can cause instability for households. Accurate prediction of grain prices can improve food and social security. Methods \& Materials This study proposes a hybrid Long Short‐Term Memory (LSTM)‐Convolutional Neural Network (CNN) model to forecast weekly oat, corn, soybean and wheat prices in the United States market. The LSTM‐CNN is a multivariate model that uses weather data, macroeconomic data, commodities grain prices and snow factors, including Snow Water Equivalent (SWE), snowfall and snow depth, to make multistep ahead forecasts. Results Of all the features, the snow factor is used for the first time for commodity price forecasting. We used the LSTM‐CNN model to evaluate the 5, 10, 15 and 20 weeks ahead forecasting and this hybrid model had the lowest Mean Squared Error (MSE) at 5, 10 and 15 weeks ahead of prediction. In addition, Shapley values were calculated to analyse the feature contribution of the LSTM‐CNN model when forecasting the testing set. Based on the feature contribution, SWE ranked third, fifth and seventh in feature importance in the 5‐week ahead forecast for corn, oats and wheat, respectively, and 7–8 places higher than total precipitation, indicating the potential use of SWE in grain price forecasting. Conclusion The hybrid multivariate LSTM‐CNN model outperformed other models and the newly involved climate data, SWE, showed the research potential of using snow as an input variable to predict grain prices over a multistep ahead time horizon.}
+      \field{issn}{2767-035X, 2767-035X}
+      \field{journaltitle}{Journal of Sustainable Agriculture and Environment}
+      \field{month}{9}
+      \field{number}{3}
+      \field{title}{Climate and environmental data contribute to the prediction of grain commodity prices using deep learning}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{2}
+      \field{year}{2023}
+      \field{urldateera}{ce}
+      \field{pages}{251\bibrangedash 265}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1002/sae2.12041
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/sae2.12041
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/sae2.12041
+      \endverb
+    \endentry
+    \entry{williamson_domestic_1990}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ca7e13e8adf9db5f96d8021f20522b6c}{%
+           family={Williamson},
+           familyi={W\bibinitperiod},
+           given={Peter\bibnamedelima J.},
+           giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{fullhash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{bibnamehash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{authorbibnamehash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{authornamehash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \strng{authorfullhash}{ca7e13e8adf9db5f96d8021f20522b6c}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0003-6846, 1466-4283}
+      \field{journaltitle}{Applied Economics}
+      \field{month}{2}
+      \field{number}{2}
+      \field{title}{Domestic pricing under import threat}
+      \field{urlday}{7}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{22}
+      \field{year}{1990}
+      \field{urldateera}{ce}
+      \field{pages}{221\bibrangedash 235}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1080/00036849000000064
+      \endverb
+      \verb{urlraw}
+      \verb https://www.tandfonline.com/doi/full/10.1080/00036849000000064
+      \endverb
+      \verb{url}
+      \verb https://www.tandfonline.com/doi/full/10.1080/00036849000000064
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

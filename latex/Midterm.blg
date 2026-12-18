@@ -1,0 +1,19 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'Midterm.blg'
+[157] biber-MSWIN64:340> INFO - === 
+[194] Biber.pm:419> INFO - Reading 'Midterm.bcf'
+[320] Biber.pm:979> INFO - Found 17 citekeys in bib section 0
+[340] Biber.pm:4419> INFO - Processing section 0
+[353] Biber.pm:4610> INFO - Looking for bibtex file 'time_series.bib' for section 0
+[410] bibtex.pm:1713> INFO - LaTeX decoding ...
+[472] bibtex.pm:1519> INFO - Found BibTeX data source 'time_series.bib'
+[585] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[585] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[585] Biber.pm:4239> INFO - Sorting list 'apa/apasortcite//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[585] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[620] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[620] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[620] Biber.pm:4239> INFO - Sorting list 'apa/global//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[620] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[642] bbl.pm:660> INFO - Writing 'Midterm.bbl' with encoding 'UTF-8'
+[662] bbl.pm:763> INFO - Output to Midterm.bbl

@@ -1,0 +1,21 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'Final.blg'
+[246] biber-MSWIN64:340> INFO - === 
+[378] Biber.pm:419> INFO - Reading 'Final.bcf'
+[495] Biber.pm:979> INFO - Found 17 citekeys in bib section 0
+[509] Biber.pm:4419> INFO - Processing section 0
+[552] Biber.pm:4610> INFO - Looking for bibtex file 'time_series.bib' for section 0
+[630] bibtex.pm:1713> INFO - LaTeX decoding ...
+[811] bibtex.pm:1519> INFO - Found BibTeX data source 'time_series.bib'
+[1038] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1038] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1039] Biber.pm:4239> INFO - Sorting list 'apa/apasortcite//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[1039] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[1073] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1074] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1074] Biber.pm:4239> INFO - Sorting list 'apa/global//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[1074] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[1161] bbl.pm:660> INFO - Writing 'Final.bbl' with encoding 'UTF-8'
+[1181] bbl.pm:763> INFO - Output to Final.bbl
+[1182] Biber.pm:131> WARN - ISBN '978-1-118-80856-6 978-1-118-91866-1' in entry 'enders_applied_2015' is invalid - run biber with '--validate_datamodel' for details.
+[1182] Biber.pm:133> INFO - WARNINGS: 1

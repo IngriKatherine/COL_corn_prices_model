@@ -1,0 +1,362 @@
+\documentclass[12pt,a4paper]{scrartcl}
+% --- KOMA options ---
+\usepackage[margin=1in]{geometry}
+\KOMAoptions{titlepage=false}
+
+% --- Fonts/encoding (for pdfLaTeX) ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+% --- Math ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- Line spacing ---
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{rotating}
+
+% --- Graphics ---
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{float}
+% --- Tables ---
+\usepackage{booktabs}
+
+% --- Comment environment ---
+\usepackage{comment}
+
+% --- Colors ---
+\usepackage{xcolor}
+
+% --- Hyperlinks ---
+\usepackage[hidelinks]{hyperref}
+
+% Source note under figures/tables (not a caption)
+\newcommand{\source}[1]{\par\footnotesize\raggedright\textbf{Source:} #1\par}
+
+\usepackage{titling}
+\setlength{\droptitle}{-2cm}
+
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{time_series.bib}
+
+\begin{document}
+\title{\textbf{Time Series -- Final}}
+\author{Ingri Katherine Quevedo Rocha}
+\date{\today}
+\maketitle
+
+\section{Introduction}
+
+This report extends the midterm analysis by developing a multiple-equation framework to examine the relationship between domestic corn prices and key external factors: weather conditions, social unrest, and international trade. The midterm relied on a univariate time series approach, identifying an AR(3) model as the best-fitting ARIMA specification for corn prices. The present study expands that scope by incorporating weather, social unrest, and trade into a system of equations.
+
+The analysis uses monthly data from January 2004 to December 2019. Corn prices are drawn from the Consumer Price Index (CPI) produced by \cite{departamento_administrativo_nacional_de_estadistica_dane_indice_nodate} and transformed into a monthly corn inflation series to achieve stationarity.
+
+The weather variable is maximum air temperature, obtained from \cite{instituto_de_hidrologia_meteorologia_y_estudios_ambientales_ideam_temperatura_2024}\footnote{Temperature observations are spatially matched with department-level shapefiles from \textcite{departamento_administrativo_nacional_de_estadistica_dane_mgn2018_2018} and aggregated by department.}, focusing on Colombia's main corn-producing departments: Meta, Córdoba, Tolima, Valle del Cauca, Sucre, Antioquia, and Huila. The series is defined as the maximum monthly temperature across these regions and is found to be seasonally stationary.
+
+Social unrest is proxied by the Google Trends Relative Search Volume (RSV) index for the search topic ``Protest'' in Colombia \cite{google_trends_protest_nodate}. The index ranges from 0 to 100, where 100 represents peak search interest within the selected time window. The series is stationary in levels, with no long-run trends or seasonal patterns.
+
+The trade variable is U.S.\ corn exports to Colombia, sourced from \cite{us_census_bureau_usa_nodate} and measured in U.S.\ dollars on a Free on Board (FOB) basis. Because the level series is non-stationary, the monthly growth rate of exports is used in the model instead.
+
+\section{Co-Integration}
+
+\subsection{Definition}
+
+Co-integration refers to the long-run relationships between variables in a model of non-stationary data. A stationary series has finite variance and returns to its long-run mean whenever it deviates from that mean, forces pull it back. In economics this is known as equilibrium: a stationary point characterized by forces which tend to push the economy back toward equilibrium whenever it moves away. A non-stationary series $I(d)$, by contrast, has no such anchor. Its variance grows without bound over time, innovations have permanent effects, and it can drift arbitrarily far from any fixed value. There is no equilibrium to return to. When series are co-integrated, there is a linear combination of the non-stationary series that is itself stationary, capturing the long-run equilibrium directly.
+
+Consider two series $x_t$ and $y_t$, each integrated of order $d$. In general, any linear combination of two $I(d)$ series will also be $I(d)$:
+
+\begin{equation}
+    z_t=x_t - a y_t \sim I(d)
+\end{equation}
+
+However, it is possible that a special linear combination exists such that the order of integration is reduced:
+
+\begin{equation}
+    z_t = x_t - \alpha y_t \sim I(d-b), \quad 0 < b \leq d
+\end{equation}
+In the key case where $x_t$ and $y_t$ are both $I(1)$,co-integration means $z_t \sim I(0)$. The constant $a$ is therefore such that the bulk of the long run components of $x_t$ and $y_t$ cancel out. What this is saying is that $x_t$ and $y_t$ cannot drift to apart.
+
+The quantity $z_t$ is the \textbf{equilibrium error}: it measures how far the system is from its long-run equilibrium at any point in time. Co-integration implies that this error is stationary with finite variance, even though the series themselves are non-stationary with infinite variance. It mean-reverts and crosses zero frequently, meaning the system returns to equilibrium regularly. If $x_t$ and $y_t$ were not co-integrated, $z_t$ would be $I(1)$, wandering without bound, and the notion of a long-run equilibrium would have no practical meaning.
+
+More formally, \textcite{engle_co-integration_1987} define co-integration as follows: the components of an $N \times 1$ vector of time series $\mathbf{x}_t = (x_{1t}, x_{2t}, \ldots, x_{Nt})'$ are said to be \textbf{co-integrated of order $(d, b)$}, denoted $\mathbf{x}_t \sim CI(d, b)$, if:
+
+\begin{enumerate}
+    \item All components of $\mathbf{x}_t$ are integrated of order $d$
+    \item There exists a vector $\boldsymbol{\alpha} \neq \mathbf{0}$ such that:
+    \begin{equation}
+        z_t = \boldsymbol{\alpha}'\mathbf{x}_t \sim I(d - b), \quad 0 < b \leq d
+    \end{equation}
+\end{enumerate}
+The vector $\boldsymbol{\alpha}$ is called the \textbf{co-integrating vector}. When $\boldsymbol{\alpha}'\mathbf{x}_t = 0$ the system is in long-run equilibrium. In any given period it will generally not be exactly at equilibrium, so the quantity $z_t = \boldsymbol{\alpha}'\mathbf{x}_t$ is the equilibrium error. Co-integration implies that this error is $I(0)$: it has finite variance, mean-reverts, and crosses zero frequently. The system is pulled back toward equilibrium whenever it deviates.
+
+\subsection{How to test for co-integration?}
+
+To test for co-integration, \textcite{engle_co-integration_1987} propose a two-step method. Having $x_t$ and $y_t$ both $I(1)$ we can regress them using OLS:
+
+\begin{equation}
+    y_{t}= c + a x_{t} +u_{t}
+\end{equation}
+
+We then evaluate the stationarity of the residuals $\hat{u_{t}}$ using four complementary approaches: visual inspection (does $\hat{u_{t}}$ fluctuate around a fixed mean without trending or drifting?), the ACF (does it decay quickly?), the Augmented Dickey-Fuller (ADF) test ($H_0$: unit root), , and a standard deviation ratio test (comparing the standard deviation of $\hat{u_{t}}$ in levels versus first differences).  If the series are co-integrated, $\hat{u_{t}}$ will be stationary. \footnote{This method is limited as it relies on asymptotic results to show that which variable is chosen as the dependent variable in the co-integration equation doesn't matter, however, it typocally does. When there are more than two variables, we have to consider that only a subset of variables belong in a co-integrating relationship (i.e. all pairs of variables), and that there may be more than one co-integrating relationship. Finding a relationship is going to happen as number of variables to test increases (multiple testing problem).}
+
+If the two series are co-integrated, an error correction term, which is the lagged residual $\hat{u}_{t-1}$ must be included in the differenced equation:
+
+\begin{equation}
+    \Delta y_{t}= \alpha + \beta \Delta x_{t} + \gamma \hat{u}_{t-1} + \epsilon_{t}
+\end{equation}
+
+The error correction captures the ``call and response'' dynamic between the variables, pulling the system back toward its long-run equilibrium when it deviates.
+
+\subsection{Co-integration between domestic corn price index and U.S. export value of corn to Colombia}
+
+The domestic corn price index and the U.S. export value of corn to Colombia are both $I(1)$ and become stationary only when transformed into growth rates. Checking for co-integration is important because differencing a series to obtain stationarity is analogous to taking a derivative with respect to time: it reveals the velocity of the process in each period but loses information about the long-run level. If these two series share a long-run equilibrium relationship, that relationship lives entirely in the levels, and a model built only on differences will be blind to it.
+
+\begin{figure}[H]
+\centering
+\caption{Residuals Linear Model Domestic corn price index on the U.S. export value of corn to Colombia}
+\includegraphics[width=1\textwidth]{st_uhatpctc.png}
+\source{Author's calculation using data from DANE and U.S. Census.}
+\label{fig:uhat}
+\end{figure}
+
+Figure \ref{fig:uhat} presents four diagnostics for the stationarity of the residuals from regressing the domestic corn price index on the U.S. export value of corn to Colombia. While the ADF test rejects the unit root null at the 5\% level (test statistic exceeding the critical value of 1.95), the visual inspection shows the mean and variance shifting over time, the ACF does not decay quickly, and the ratio of the first-difference standard deviation to the standard deviation in levels is 0.371, suggesting the series in levels is not stationary. Since $\hat{u}_{t}$ is $I(1)$, the series are not co-integrated and no error correction term is required.
+
+Although U.S. corn export values and Colombian domestic corn prices may influence one another in the short run, there is no compelling reason to expect them to converge toward a shared long-run equilibrium. The Colombian domestic price index is driven by a combination of domestic and international factors, while U.S. export values reflect U.S. harvest outcomes, global commodity markets, exchange rates, and trade logistics. Because each series responds to a largely distinct set of fundamentals, they are unlikely to be bound together by a common stochastic trend. Co-integration would require not just correlation, but a self-correcting mechanism that prevents the two series from drifting apart permanently, and there is no strong theoretical or empirical basis for that here.
+
+The remaining two variables, the Google Trends protest search index and maximum temperature in the main corn-producing regions, are stationary in levels and therefore do not require co-integration testing.
+
+\section{VAR model}
+
+This section presents a Vector Autoregression (VAR) model capturing the joint dynamics of domestic corn price growth, U.S.\ corn export value growth to Colombia, and a protest search index, while controlling for weather shocks through a strictly exogenous regressor.
+
+\paragraph{Endogenous variables.} Domestic corn prices are expected to respond to import volumes, social conditions, and weather shocks. Conversely, the relationship also runs in reverse: price increases can reduce import demand and trigger protests, generating the feedback that motivates a VAR framework.
+
+U.S.\ corn export value growth to Colombia is treated as endogenous because Colombia sources roughly 80 percent of its domestic corn demand through imports and ranked as the eighth-largest corn importer globally in 2022 \cite{gerencia_corporativa_de_analitica_e_inteligencia_de_negocios_alisis_2023}. This high import dependence means that fluctuations in trade flows materially affect domestic availability and prices. Conversely, rising domestic prices may reduce demand for imported corn and shift consumption toward imperfect substitutes (such as rice, potatoes, wheat, or domestically produced corn) even given the relatively low price elasticity of demand associated with heavy import reliance (\cite{newman_export_1995}; \cite{gao_synthetic_1994}).
+
+The protest index is likewise treated as endogenous. Supply disruptions from road blockages and port delays exert upward pressure on prices, while rising food prices are themselves well-documented drivers of social unrest (\cite{smith_feeding_2014}; \cite{bellemare_rising_2015}). Additionally, heightened protest activity can raise inflation expectations, which following the standard Aggregate Demand--Aggregate Supply macroeconomic framework increases nominal wages and production costs, shifting the short-run aggregate supply curve leftward and placing further upward pressure on the price level \cite{jones_macroeconomics_2024}.
+
+\paragraph{Exogenous variable.} Maximum temperature across Colombia's main corn-producing regions enters the model as a strictly exogenous regressor. Weather shocks are a key driver of agricultural price dynamics, as temperature extremes directly affect crop yields and domestic supply (\cite{brown_weather_2015}; \cite{wang_climate_2023}). Nonetheless, climatic conditions are governed entirely by meteorological forces, making reverse causality from prices, trade flows, or social unrest implausible.
+
+\paragraph{Lag selection.} Following a general-to-specific approach, I start from a maximum of six lags for all variables and apply the Akaike Information Criterion ($\mathit{AIC} = -2\ln\hat{L} + 2k$, where $\hat{L}$ is the maximized log-likelihood and $k$ is the number of estimated parameters) to select the optimal specification. Although \cite{sims_macroeconomics_1980} argues that stationarity is not strictly required when a VAR is used for forecasting rather than structural inference, the model is estimated in growth rates to improve interpretability and comparability across variables. The selected specification includes three lags of each endogenous variable and six lags of the weather regressor, with the contemporaneous weather term excluded. Reduced-form estimation results are reported in Appendix~\ref{app:ap1}.
+
+\paragraph{Structural VAR.} Let $x_t = (\Delta pc_t,\, \Delta ec_t,\, si_t)$ denote the vector of endogenous variables, where $\Delta pc_t$ is the monthly growth rate of domestic corn prices in Colombia, $\Delta ec_t$ is the monthly growth rate of U.S.\ corn exports to Colombia, and $si_t$ is the protest search-intensity index. Let $w_t = (W_{t-1}, \dots, W_{t-6})'$ collect lags 1 through 6 of weather conditions, which enter as exogenous regressors. The structural form of the model is:
+\begin{align}
+\underbrace{\begin{bmatrix} 1 & b_{12} & b_{13} \\ b_{21} & 1 & b_{23} \\ b_{31} & b_{32} & 1 \end{bmatrix}}_{B}
+\begin{bmatrix} \Delta pc_t \\ \Delta ec_t \\ si_t \end{bmatrix}
+=
+\begin{bmatrix} b_{10} \\ b_{20} \\ b_{30} \end{bmatrix}
++
+\sum_{i=1}^{3}
+\begin{bmatrix} \gamma_{11,i} & \gamma_{12,i} & \gamma_{13,i} \\ \gamma_{21,i} & \gamma_{22,i} & \gamma_{23,i} \\ \gamma_{31,i} & \gamma_{32,i} & \gamma_{33,i} \end{bmatrix}
+\begin{bmatrix} \Delta pc_{t-i} \\ \Delta ec_{t-i} \\ si_{t-i} \end{bmatrix}
++ \lambda w_t +
+\begin{bmatrix} \epsilon_{pc,t} \\ \epsilon_{ec,t} \\ \epsilon_{si,t} \end{bmatrix}
+\end{align}
+
+where the matrix $B$ captures contemporaneous interactions among the endogenous variables, $\lambda$ is a $(3 \times 6)$ matrix of coefficients on the exogenous weather lags, and $\epsilon_t = (\epsilon_{pc,t},\, \epsilon_{ec,t},\, \epsilon_{si,t})'$ is the vector of mutually uncorrelated structural shocks satisfying $\mathbb{E}[\epsilon_t \epsilon_t'] = I$.
+
+\paragraph{Reduced-form VAR.} Pre-multiplying the structural form by $B^{-1}$ yields the reduced-form VAR:
+\begin{align}
+    x_t = A_0 + A_1 x_{t-1} + A_2 x_{t-2} + A_3 x_{t-3} + \lambda^* w_t + \varepsilon_t
+    \label{eq:VAR3}
+\end{align}
+where $A_0 = B^{-1}(b_{10}, b_{20}, b_{30})'$ is the $(3\times 1)$ vector of reduced-form intercepts, $A_j = B^{-1}\Gamma_j$ for $j = 1, 2, 3$ are the $(3 \times 3)$ matrices of reduced-form autoregressive coefficients, $\lambda^* = B^{-1}\lambda$ is the $(3 \times 6)$ matrix of reduced-form coefficients on the exogenous weather lags, and $\varepsilon_t = B^{-1}\epsilon_t$ is the vector of reduced-form residuals with covariance matrix $\Sigma = B^{-1}(B^{-1})'$.
+
+\section{Innovation Accounting}
+
+The reduced-form VAR coefficients in \eqref{eq:VAR3} are not directly interpretable as structural parameters: each estimated $A_j$ is a combination of the underlying structural matrices $B$ and $\lambda_j$. Nevertheless, the VAR describes a system in equilibrium, and innovation accounting exploits this structure to analyse how the system responds to isolated exogenous shocks.
+
+\subsection{Impulse Response Function}
+
+The primary tool is the impulse response function (IRF), which traces the dynamic effect of a one-time, one-standard-deviation shock to one variable on all other variables in the system over time, holding all other shocks equal to zero. Intuitively, it answers the question: \textit{if the system is disrupted by a shock, how does it respond in magnitude and duration?} Deriving IRFs requires rewriting the reduced-form VAR from equation \eqref{eq:VAR3} as a moving-average (MA) representation. Iterating the VAR backwards and evaluating the exogenous weather terms at their unconditional means yields:
+\begin{align}
+    x_t = \bar{x} + \sum_{h=0}^{\infty} A^h \varepsilon_{t-h}
+    \label{eq:MA_reduced}
+\end{align}
+where $\bar{x}$ is the unconditional mean of $x_t$, absorbing the intercept $A_0$ and the long-run contribution of $\Gamma^* w_t$.
+
+The coefficients of the matriz $A^h$ give the response of the system to a one-unit shock in a single reduced-form residual $\varepsilon_{jt}$, holding all other residuals fixed. However, since the reduced-form errors are linear combinations of the structural shocks, $\varepsilon_t = B^{-1}\epsilon_t$, perturbing $\varepsilon_{pc,t}$ by one unit implicitly shifts $\varepsilon_{ec,t}$ and $\varepsilon_{si,t}$ simultaneously by amounts determined by the off-diagonal elements of the covariance matrix $\Sigma$. To isolate the effect of each structural shock individually, substituting the structural decomposition $\varepsilon_t = B^{-1}\epsilon_t$ into \eqref{eq:MA_reduced} yields the structural moving-average representation:
+\begin{align}
+    x_t = \bar{x} + \sum_{h=0}^{\infty} \Phi_h\, \epsilon_{t-h}
+    \label{eq:MA_structural}
+\end{align}
+where $\Phi_h \equiv A^h B^{-1}$ defines the impulse response functions (IRFs) of the system at horizon $h$. Written explicitly for the three variables in this analysis:
+\begin{align}
+\begin{bmatrix} \Delta pc_t \\ \Delta ec_t \\ si_t \end{bmatrix} =
+\begin{bmatrix} \bar{\Delta pc} \\ \bar{\Delta ec} \\ \bar{si} \end{bmatrix} +
+\sum_{h=0}^{\infty}
+\begin{bmatrix}
+\phi_{11}(h) & \phi_{12}(h) & \phi_{13}(h) \\
+\phi_{21}(h) & \phi_{22}(h) & \phi_{23}(h) \\
+\phi_{31}(h) & \phi_{32}(h) & \phi_{33}(h)
+\end{bmatrix}
+\begin{bmatrix} \epsilon_{pc,t-h} \\ \epsilon_{ec,t-h} \\ \epsilon_{si,t-h} \end{bmatrix}
+\label{eq:MA_explicit}
+\end{align}
+The $(i,j)$ element of $\Phi_h$, denoted $\phi_{ij}(h)$, gives the response of variable $i$ at horizon $h$ to a one-standard-deviation structural shock to variable $j$ at time $t$, holding all other shocks equal to zero at all horizons. At $h = 0$, the elements $\phi_{ij}(0)$ are the \textit{impact multipliers}, capturing the instantaneous within-period response of each variable to a contemporaneous structural shock. For $h > 0$, $\phi_{ij}(h)$ traces the dynamic propagation of the shock through the system via the autoregressive structure $A_1, A_2, A_3$. Under stability, $\phi_{ij}(h) \to 0$ as $h \to \infty$, and the cumulative sum $\sum_{h=0}^{\infty} \phi_{ij}(h)$ converges to the long-run multiplier.
+
+Recovering $\Phi_h$ requires identifying $B^{-1}$ from the estimated reduced-form covariance matrix $\Sigma = B^{-1}(B^{-1})'$. Since $\Sigma$ has $m(m+1)/2 = 6$ free parameters while $B^{-1}$ contains $m^2 = 9$ unknown elements, identification requires imposing $(m^2 - m)/2 = 3$ additional restrictions on $B$. These restrictions take the form of exclusion constraints on $B^{-1}$, determining which variables may respond contemporaneously to a given shock within the same period, and which are restricted to respond only with a lag. A \textbf{non-orthogonal} response occurs when $\phi_{ij}(0) \neq 0$, meaning variable $i$ reacts to shock $j$ within the same period --- the two move together contemporaneously. An \textbf{orthogonal} response occurs when $\phi_{ij}(0) = 0$, meaning variable $i$ does not react to shock $j$ on impact, and any response is restricted to subsequent periods. For instance, domestic corn price growth $\Delta pc_t$ is permitted to respond contemporaneously (non-orthogonally) to a shock in the protest search intensity index $si_t$, since prices can react within the same period that protests occur. By contrast, $si_t$ is restricted to an orthogonal response with respect to $\Delta pc_t$, owing to the scheduled release timing of corn price data.
+
+\subsection{Forecast Error Variance Decomposition}
+
+The forecast error variance decomposition (FEVD) quantifies the relative contribution of each structural shock to the total variability of each variable in the system. 
+
+Following \cite{enders_applied_2015}, suppose we knew the coefficients of $A_0$ and $A_1$ and wanted to forecast the various values of $x_{t+i}$ conditional on the observed value of $x_t$. Updating one period and taking the conditional expectation of $x_{t+1} = A_0 + A_1 x_t + \epsilon_{t+1}$ gives:
+\begin{align}
+    \mathbb{E}_{t} x_{t+1} = A_0 + A_1 x_t
+\end{align}
+The one-step-ahead forecast error is $x_{t+1} - \mathbb{E}_{t}x_{t+1} = \epsilon_{t+1}$. More generally, the $h$-step-ahead forecast is:
+\begin{align}
+    \mathbb{E}_{t} x_{t+h} = (I + A_1 + A_{1}^2 + \cdots + A_{1}^{h-1})A_0 + A_{1}^{h}x_t
+\end{align}
+and the associated forecast error is:
+\begin{align}
+    x_{t+h} - \mathbb{E}_{t} x_{t+h} = \epsilon_{t+h} + A_{1}\epsilon_{t+h-1} + A_{1}^2\epsilon_{t+h-2} + \cdots + A_{1}^{h-1}\epsilon_{t+1}
+\end{align}
+More formally, iterating \eqref{eq:MA_structural} forward, the $h$-step-ahead forecast error for variable $i$ is:
+\begin{align}
+    x_{i,t+h} - \mathbb{E}_t\left[x_{i,t+h}\right] = \sum_{s=0}^{h-1} \sum_{j=1}^{m} \phi_{ij}(s)\, \epsilon_{j,t+s}
+    \label{eq:forecast_error}
+\end{align}
+where $\mathbb{E}_t\left[x_{i,t+h}\right]$ is the expected value of variable $i$ at horizon $h$, conditional on information available at time $t$. Since the structural shocks are orthogonal by construction, $\mathbb{E}[\epsilon_{j,t}\epsilon_{k,t}] = 0$ for $j \neq k$, the total forecast error variance of variable $i$ at horizon $h$ decomposes additively as:
+\begin{align}
+    \text{Var}\left(x_{i,t+h} - \mathbb{E}_t\left[x_{i,t+h}\right]\right) = \sum_{j=1}^{m} \sum_{s=0}^{h-1} \phi_{ij}(s)^2
+    \label{eq:FEVD}
+\end{align}
+Because all terms $\phi_{ij}(s)^2$ are nonnegative, the forecast error variance is non-decreasing in the horizon $h$. The contribution of structural shock $j$ to this total is $\sum_{s=0}^{h-1} \phi_{ij}(s)^2$, so the FEVD share of shock $j$ in the variance of variable $i$ at horizon $h$ is:
+\begin{align}
+    \theta_{ij}(h) = \frac{\sum_{s=0}^{h-1} \phi_{ij}(s)^2}{\sum_{k=1}^{m}\sum_{s=0}^{h-1} \phi_{ik}(s)^2}
+    \label{eq:FEVD_share}
+\end{align}
+By construction, $\sum_{j=1}^{m} \theta_{ij}(h) = 1$ for all $i$ and $h$, so the shares partition the total forecast error variance exhaustively across all structural shocks.
+
+Intuitively, the FEVD tells us the proportion of the movement in a sequence due to its own shocks versus shocks to other variables. It answers the question: \textit{when we fail to perfectly forecast variable $i$ several periods ahead, which shocks are responsible for that uncertainty?} A high value of $\theta_{ij}(h)$ indicates that shocks originating in variable $j$ account for a large share of the unpredictability in variable $i$ at horizon $h$, suggesting a strong causal link from $j$ to $i$ over that time frame. Conversely, a low value indicates that variable $i$ evolves largely independently of shocks to $j$. Whereas the IRF describes the \textit{path} of the response to a single shock, the FEVD aggregates across all shocks and horizons to reveal the \textit{sources} of fluctuation in each variable.
+
+\subsection{Model Results}
+
+This section presents the orthogonal impulse responses obtained via Cholesky decomposition, ordering the variables from most to least exogenous as $\Delta ec_t$, $si_t$, $\Delta pc_t$. This recursive identification scheme encodes three structural assumptions about the contemporaneous causal ordering of the system. First, U.S.\ corn export growth is treated as the most exogenous variable, responding within the period only to its own structural innovation and not to current Colombian market conditions or social unrest; this is consistent with the fact that U.S.\ export shipments are planned and contracted in advance, reflecting forward-looking assessments of demand and logistics rather than real-time signals from the destination market. Second, the protest search index is assumed to respond contemporaneously to trade shocks---capturing the political sensitivity of Colombian agricultural communities to import surges---but not to domestic corn price movements within the same period, reflecting the plausible assumption that price data are first observed and then acted upon with a lag relative to the occurrence of protests. Third, domestic corn price growth is placed last in the ordering as the most endogenous variable, absorbing contemporaneous innovations from both the trade and social channels.
+
+\begin{figure}[H]
+\centering
+\caption{Impulse response to a 1 $\sigma$ shock in the monthly growth rate of U.S.\ corn exports to Colombia $\Delta ec_t$}
+\includegraphics[width=1\textwidth]{irf_shock_prices.png}
+\source{\footnotesize\ Author's calculation using data from DANE and U.S. Census. 95\% bootstrap confidence bands (1,000 runs). $\Delta pc_t$ is the monthly growth rate of domestic corn prices in Colombia, $\Delta ec_t$ is the monthly growth rate of U.S.\ corn exports to Colombia, and $si_t$ is the protest search-intensity index. The model includes lags 1 through 6 of weather conditions as exogenous regressors.}
+\label{fig:ifrsec}
+\end{figure}
+
+Figure~\ref{fig:ifrsec} plots the response of all three variables to a one standard deviation ($\sigma$) structural shock in $\Delta ec_t$. The magnitude of this shock is considerable: at $\sigma = 99\%$, it corresponds approximately to a doubling of the monthly volume of U.S.\ corn exports to Colombia. The own-variable response of $\Delta ec_t$ is large and positive on impact and is followed by a sharp negative correction in the subsequent periods. This mean-reverting dynamic is consistent with the underlying structure of agricultural commodity trade: large monthly export volumes tend to be followed by below-average shipments as inventories are replenished, logistical capacity is reallocated, and the episodic nature of bulk grain shipments reasserts itself. The pattern suggests that the growth rate of U.S.\ corn exports to Colombia does not exhibit strong persistence and that unusually large trade events are not self-reinforcing.
+
+The response of domestic corn prices ($\Delta pc_t$) to the export shock is economically small and statistically indistinguishable from zero across all horizons. This null result is notable given the theoretical economic models of supply and demand: a positive shock to import supply should, under standard competitive-market conditions, exert downward pressure on domestic prices by expanding the total supply available to Colombian consumers and intermediaries. Several mechanisms could reconcile this prediction with the empirical finding. A possibility is that domestic wholesalers and processors absorb short-run import surges through inventory accumulation rather than immediate price adjustment, smoothing the pass-through to observed market prices. Regardless of mechanism, the finding suggests that the supply-side channel from U.S.\ trade shocks to Colombian corn prices is weak or absent at the monthly frequency. Additionally, \cite{inter-american_development_bank_competelac_2025} has shown that the Colombia market structure is far from perfect competition, and corn is expected to have a large demand elasticity which could suggest an increase on company's markups instead of a reduction in prices.  The response of the protest search index ($si_t$) to the export shock is positive on impact and statistically meaningful in the short run before dissipating. This result is consistent with the shock observed beginning in 2012 following the implementation of the Colombia-U.S. Free Trade Agreement, which led to a substantial increase in trade between the two countries. Nevertheless, the agreement faced opposition from domestic corn, wheat, and rice producers, who were exposed to greater import competition.
+
+\begin{figure}[H]
+\centering
+\caption{Impulse response to a 1 $\sigma$ shock in the monthly growth rate of domestic corn prices in Colombia $\Delta pc_t$}
+\includegraphics[width=1\textwidth]{irf_shock_prices.png}
+\source{\footnotesize\ Author's calculation using data from DANE and U.S. Census. 95\% bootstrap confidence bands (1,000 runs). $\Delta pc_t$ is the monthly growth rate of domestic corn prices in Colombia, $\Delta ec_t$ is the monthly growth rate of U.S.\ corn exports to Colombia, and $si_t$ is the protest search-intensity index. The model includes lags 1 through 6 of weather conditions as exogenous regressors.}
+\label{fig:ifrspc}
+\end{figure}
+
+Figure~\ref{fig:ifrssi} presents the system's response to a one-$\sigma$ structural shock in the protest search index, equivalent to a 16-point increase on the 0--100 scale. An innovation of this magnitude is consistent with the emergence of a relevant protest episode, as it would reflect a discrete and visible increase in the public's online search activity related to demonstrations and social unrest. The own-variable response of $si_t$ is positive on impact and decays over approximately three months, confirming the episodic and temporary nature of protest cycles in Colombia as protest waves are typically self-limiting: they mobilize in response to specific grievances or trigger events, sustain for a period determined by organizational capacity and state response, and then dissipate as immediate demands are addressed, repressed, or deferred.
+
+By the Cholesky restriction, $\Delta ec_t$ does not respond to the protest shock contemporaneously, and the response remains negligible at longer horizons as well. This is consistent with U.S.\ export decisions toward Colombia being made by suppliers, trading companies, and grain handlers operating on contractual and logistical timelines that extend weeks or months into the future. The response of domestic corn prices ($\Delta pc_t$) to the protest shock is positive at short horizons consistent with the supply-disruption mechanism but statistically indistinguishable from zero throughout the impulse response horizon. This can be because the Google Trends search intensity index captures protest activity in aggregate, without distinguishing between demonstrations that directly obstruct agricultural supply chains and protests that are primarily urban, political, or unrelated to food distribution networks. The latter category, which includes labour disputes, student demonstrations, and political mobilizations, may generate elevated search activity without any direct effect on corn supply chains. By conflating these protest types, the index introduces measurement error that attenuates the estimated price response toward zero.
+
+\begin{figure}[H]
+\centering
+\caption{Impulse response to a 1 $\sigma$ shock in the protest search-intensity index $si_t$}
+\includegraphics[width=1\textwidth]{irf_shock_prices.png}
+\source{\footnotesize\ Author's calculation using data from DANE and U.S. Census. 95\% bootstrap confidence bands (1,000 runs). $\Delta pc_t$ is the monthly growth rate of domestic corn prices in Colombia, $\Delta ec_t$ is the monthly growth rate of U.S.\ corn exports to Colombia, and $si_t$ is the protest search-intensity index. The model includes lags 1 through 6 of weather conditions as exogenous regressors.}
+\label{fig:ifrssi}
+\end{figure}
+
+Figure~\ref{fig:ifrspc} displays the response to a one-$\sigma$ structural shock in $\Delta pc_t$, corresponding to a 2.21 percentage point increase in the monthly corn price growth rate, which is a moderate shock. The own-variable response of $\Delta pc_t$ is positive on impact and dissipates quickly over the following months, providing no evidence of price persistence or momentum at the monthly frequency. This non-sticky behaviour is consistent with the non-stationary behaviour of the growth of domestic corn prices. Transitory supply-side disturbances generate short-run deviations from trend but do not propagate into sustained inflationary dynamics.
+
+The response of $\Delta ec_t$ to the price shock is negligible at all horizons. This result is consistent with the idea that U.S.\ corn exports are determined primarily by domestic harvest conditions, global demand from a diversified set of buyers, and forward contracting arrangements rather than by month-to-month price fluctuations in any single destination market. Only a sustained and large-scale price differential---of the kind that might arise from a prolonged domestic supply shortfall---would be expected to alter U.S.\ export allocation decisions at the margins relevant to the present model. The response of $si_t$ to the price shock is positive but statistically indistinguishable from zero, though the direction of the point estimate is consistent with the hypothesis that rising corn prices contribute to social unrest by eroding the real purchasing power of low-income households and increasing input costs for smallholder producers (\cite{smith_feeding_2014}; \cite{bellemare_rising_2015}).
+
+\begin{figure}[H]
+\centering
+\caption{Forecast Error Variance Decomposition}
+\includegraphics[width=0.5\textwidth]{fevd_stacked.png}
+\source{\footnotesize\ Author's calculation using data from DANE and U.S. Census. $\Delta pc_t$ is the monthly growth rate of domestic corn prices in Colombia, $\Delta ec_t$ is the monthly growth rate of U.S.\ corn exports to Colombia, and $si_t$ is the protest search-intensity index. The model includes lags 1 through 6 of weather conditions as exogenous regressors.}
+\label{fig:fevd}
+\end{figure}
+
+Figure~\ref{fig:fevd} presents the forecast error variance decomposition (FEVD) at horizons 1 through 6 months, which presents the relative contribution of each structural innovation to the total forecast uncertainty of each variable over time, providing a summary measure of the degree to which variables in the system are driven by common versus idiosyncratic shocks.
+
+The dominant pattern across all three variables is that own-variable innovations account for the overwhelming majority of forecast error variance at all horizons, and this predominance does not diminish substantially as the horizon lengthens. For $\Delta ec_t$, virtually all variance is self-explained throughout the entire forecast horizon. This result is consistent with---and indeed provides direct evidence for---the identifying assumption that U.S.\ corn export growth is the most exogenous variable in the system. For $si_t$, own shocks likewise dominate the variance decomposition, reflecting the fact that protest dynamics in Colombia are primarily driven by domestic political, organizational, and institutional factors that lie outside the present model. For $\Delta pc_t$, own shocks account for the largest share of variance, indicating that domestic corn price dynamics are primarily driven by idiosyncratic supply and demand factors that are not captured by either trade flows or protest activity at the monthly frequency.
+
+The innovation analysis showed that Colombian domestic corn market is largely insulated from short-run shocks to U.S.\ export volumes at the monthly frequency. The absence of a statistically significant price response to large trade shocks suggests that either market segmentation, inventory buffering, or the scale of trade relative to domestic production limits the pass-through of import supply innovations to observed prices. The weak transmission from protests to prices limits the empirical support for a supply-disruption channel at the level of aggregation and measurement employed here. The positive but insignificant price response to protest shocks leaves open the possibility that the channel operates for specific protest types---particularly highway blockades by agricultural producer organizations---but that its detection requires more disaggregated data on both protest characteristics.
+
+\section{Forecast Comparison}
+
+Figure~\ref{fig:forecast} presents a six-month-ahead out-of-sample forecast comparison between the VAR model and an ARMA(3,0,0) specification, identified as the best-fitting univariate autoregressive benchmark for the monthly growth rate of domestic corn prices in Colombia.
+
+In terms of the point forecasts, both models track the general trajectory of realized corn price growth reasonably well across the six-month horizon, with the exception of December, where both specifications deviate from the observed value, potentially reflecting unmodeled seasonal behavior. Although the VAR model's point forecast is visibly closer to the realized value at some horizons, its 95\% confidence interval is broader than that of the ARMA(3,0,0) throughout the entire horizon. By incorporating additional estimated parameters---the coefficients on lagged $\Delta ec_t$, $si_t$, weather in the price equation, and the associated variance--covariance structure---the VAR accumulates greater estimation uncertainty than a univariate model with fewer free parameters, which translates directly into wider predictive intervals.
+
+\begin{figure}[H]
+\centering
+\caption{Forecast Comparison}
+\includegraphics[width=1\textwidth]{forecast_var_arma.png}
+\source{\footnotesize\ Author's calculation using data from DANE and U.S. Census.}
+\label{fig:forecast}
+\end{figure}
+
+To evaluate forecast accuracy I use the Mean Squared Error (MSE)\footnote{$MSE = \frac{1}{h}\sum_{i=1}^{h}\left(y_{T+i} - \hat{y}_{T+i|T}\right)^2$ where $h$ is the forecast horizon, $y_{T+i}$ is the realized value at horizon $i$, and $\hat{y}_{T+i|T}$ is the forecast made at time $T$ for period $T+i$} loss function, which penalizes larger errors more heavily by squaring deviations, without introducing an additional tuning parameter. The ARMA(3,0,0) outperforms the VAR, recording an MSE of 0.5573 against the VAR's 0.6433.
+
+Taken together, the forecast comparison identifies the ARMA(3,0,0) as a more parsimonious and precise predictor of corn inflation in Colombia. This result does not imply that the trade and protest variables are economically irrelevant to corn price dynamics; rather, it suggests that their predictive contribution is insufficiently large or stable over this six-month window to offset the estimation-uncertainty penalty incurred by the larger VAR system.
+
+\newpage
+
+\printbibliography
+
+\appendix
+
+\section{VAR reduced-form results}\label{app:ap1}
+\vspace{-1cm}
+\begin{table}[H]
+\centering
+\caption{VAR Estimation Results}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{$\Delta pc_t$} & \textbf{$\Delta ec_t$} & \textbf{$si_t$} \\
+\midrule
+$\Delta pc_t$.l1 & 0.8727*** & 2.8246 & 0.3537 \\
+  & (0.0759) & (4.1595) & (0.6565) \\
+$\Delta ec_t$.l1 & -0.0001 & -0.4959*** & 0.0041 \\
+  & (0.0015) & (0.0795) & (0.0125) \\
+$si_t$.l1 & 0.0129 & -0.6733 & 0.3116*** \\
+  & (0.0091) & (0.5004) & (0.0790) \\
+$\Delta pc_t$.l2 & -0.6020*** & -3.2169 & -0.7233 \\
+  & (0.0904) & (4.9590) & (0.7826) \\
+$\Delta ec_t$.l2 & -0.0001 & -0.3330*** & 0.0038 \\
+  & (0.0015) & (0.0840) & (0.0133) \\
+$si_t$.l2 & 0.0044 & 0.0275 & 0.2197*** \\
+  & (0.0093) & (0.5074) & (0.0801) \\
+$\Delta pc_t$.l3 & 0.2930*** & -0.0306 & 1.1765* \\
+  & (0.0754) & (4.1365) & (0.6528) \\
+$\Delta ec_t$.l3 & -0.0002 & -0.1752** & -0.0116 \\
+  & (0.0014) & (0.0783) & (0.0124) \\
+$si_t$.l3 & -0.0053 & 0.2030 & -0.0371 \\
+  & (0.0092) & (0.5031) & (0.0794) \\
+const & -4.0197 & 85.7384 & 7.9424 \\
+  & (5.8055) & (318.2941) & (50.2336) \\
+$weather$.l1 & 0.0206 & 0.8396 & -2.0564 \\
+  & (0.2034) & (11.1526) & (1.7601) \\
+$weather$.l2 & 0.2632 & -10.3052 & 3.7779* \\
+  & (0.2492) & (13.6616) & (2.1561) \\
+$weather$.l3 & -0.0584 & 10.0535 & -0.2516 \\
+  & (0.2493) & (13.6687) & (2.1572) \\
+$weather$.l4 & -0.3510 & 3.8503 & -4.4759** \\
+  & (0.2460) & (13.4871) & (2.1286) \\
+$weather$.l5 & 0.2939 & -4.6853 & 4.2492** \\
+  & (0.2480) & (13.5960) & (2.1457) \\
+$weather$.l5 & -0.0364 & -2.2106 & -1.0275 \\
+  & (0.1980) & (10.8555) & (1.7132) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{-0.6cm}
+{\footnotesize\textit{Note:} Optimal lag length determined using lowest AIC (4269.357). $\Delta pc_t$ is the monthly growth rate of Colombian corn prices, $\Delta ec_t$ is the monthly growth rate of U.S.\ corn exports to Colombia, and $si_t$ is the protest search index.}
+\end{document}

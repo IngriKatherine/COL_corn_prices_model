@@ -1,0 +1,238 @@
+\documentclass[12pt,a4paper]{scrartcl}
+% --- KOMA options ---
+\usepackage[margin=1in]{geometry}
+\KOMAoptions{titlepage=false}
+
+% --- Fonts/encoding (for pdfLaTeX) ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+% --- Math ---
+\usepackage{amsmath}
+
+% --- Comment environment ---
+\usepackage{comment}
+
+% --- Line spacing ---
+
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Graphics ---
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{float}
+
+% --- Colors ---
+\usepackage{xcolor}
+
+% --- Hyperlinks ---
+\usepackage[hidelinks]{hyperref}
+
+% Source note under figures/tables (not a caption)
+\newcommand{\source}[1]{\par\small\textbf{Source:} #1\par}
+
+\usepackage{titling}
+\setlength{\droptitle}{-2cm}
+
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{time_series.bib}
+
+\begin{document}
+\title{\textbf{Time Series -- Midterm}}
+\author{Ingri Katherine Quevedo Rocha}
+\date{\today}
+\maketitle
+
+\section{Introduction}
+
+Corn is a staple of the Colombian diet and a central input in many foods consumed daily across the country, including arepas, empanadas, tamales, and envueltos, among others. For instance, Colombians consumed approximately 35 kilograms (77 pounds) of corn per person per year in 2022 (\cite{gerencia_corporativa_de_analitica_e_inteligencia_de_negocios_alisis_2023}). Because of its importance in household consumption, fluctuations in the price of corn have direct implications for food affordability and welfare, particularly for low-income households. Despite its relevance in the Colombian food system, the determinants of corn prices are complex and not driven exclusively by domestic agricultural conditions. This paper asks the question: what factors explain and help predict the monthly evolution of corn prices in Colombia?
+
+Predicting the domestic price of corn is challenging because it is shaped by both local and global forces. On the domestic side, agricultural production is highly sensitive to weather conditions, particularly in the main corn-producing departments. Weather shocks can affect yields and local supply, generating price volatility over time. In addition, Colombia periodically experiences episodes of social unrest. Protests, strikes, and road blockages—often associated with political conflict, corruption, or economic grievances—can disrupt transportation networks and supply chains. These disruptions may delay the movement of corn from producing regions or ports to major consumption centers, exerting short-run pressure on prices even when overall supply conditions remain unchanged.
+
+Beyond domestic factors, international markets also play a crucial role in determining the price of corn in Colombia. A striking feature of the Colombian corn market is its high dependence on imports. Despite the widespread consumption of corn, approximately 80 percent of domestic demand is supplied through imports, and in 2022 Colombia ranked as the eighth largest importer of corn in the world. This high level of import dependence implies that fluctuations in international trade flows can influence domestic availability and price dynamics.
+
+To this reports analyzes the dynamics of four relevant monthly time series. The first is the domestic price of corn in Colombia, reported by the national statistical authority. The second captures weather conditions in the main corn-producing regions. The third measures social unrest through Google search intensity for protest-related terms. The fourth variable captures international market dynamics through the total value of U.S.'s corn exports to Colombia. 
+
+The analysis presented aims to better understand the time-series that could allow for an integrated analysis on how domestic supply conditions, transportation disruptions, and international trade dynamics interact to shape the evolution of corn prices.
+
+\section{Literature Review}
+
+\cite{beltran_multivariate_2026} develop a forecasting framework specifically designed to predict corn prices in Colombia using a multivariate machine learning approach. Their model integrates multiple algorithms, including recurrent neural networks, fully connected neural networks, Extreme Gradient Boosting (XGBoost), and Light Gradient Boosting Machine (LightGBM), and combines their predictions using an optimization procedure. In addition, the authors apply Empirical Mode Decomposition to break down the price series into simpler components before modeling. Using both local corn price data and international futures prices from the Chicago Board of Trade, they show that hybrid ensemble models can substantially improve forecasting accuracy compared with individual models, achieving very low prediction errors. Their work reflects a broader trend in the literature toward combining machine learning algorithms and multiple sources of information to capture the nonlinear dynamics of agricultural prices. \footnote{See for example, \cite{sediyono_integrated_2025} propose a deep learning framework based on Transformer models combined with anomaly detection techniques to improve price forecasting and identify unusual market fluctuations in agricultural commodity markets. Similarly, \cite{mohanty_agricultural_2023} develop a machine learning system that predicts crop prices by modeling supply and demand conditions derived from yield, imports, and historical production data, demonstrating that machine learning models can outperform traditional statistical approaches. \cite{jin_forecasting_2024} further emphasize the growing use of advanced machine learning techniques to model agricultural price dynamics, highlighting how these approaches can capture complex nonlinear relationships that traditional time-series models often fail to detect.}
+
+Environmental factors constitute another key dimension of agricultural price dynamics, as weather shocks directly influence crop yields and supply availability. \cite{wang_climate_2023} model for predicting grain prices incorporates weather indicators such as temperature, precipitation, and snow-related variables alongside economic data to forecast grain prices. The results show that environmental indicators significantly improve predictive performance, particularly in multi-step forecasting horizons. The study also finds that snow-related variables, such as Snow Water Equivalent, can provide valuable predictive information about future grain prices, suggesting that climate conditions play a critical role in shaping agricultural supply and price dynamics.
+
+International trade is also a key determinant of domestic agricultural prices. \cite{williamson_domestic_1990} examines how domestic firms adjust pricing strategies when faced with competition from imported goods. The study shows the degree of import penetration and the structure of domestic markets can significantly influence the evolution of domestic prices, particularly in sectors where imports represent a substantial share of total supply. In addition. More recently, \cite{luo_food_2021} analyze the relationship between global wheat prices and domestic retail prices in ten net importing countries using a dynamic conditional correlation (DCC)-GARCH model. Their results show that domestic price volatility is positively correlated with international price volatility for most of the sample period, indicating that global shocks can be transmitted to local markets. At the same time, the authors find that reducing dependence on imports may improve the stability and availability dimensions of food security, suggesting that reliance on external markets plays an important role in shaping domestic price dynamics.
+
+Finally, recent research has explored the potential role of alternative data sources in forecasting price movements. \cite{challet_google_2014} investigate whether online search behavior captured through Google Trends can provide predictive information about financial market returns. Using nonlinear machine learning models and backtesting procedures, they compare predictions based on historical price data, search intensity data, and combinations of both. Their findings indicate that while Google Trends data contain some predictive signals, their predictive power is broadly comparable to that of historical price data alone. These results suggest that online search activity may offer additional insights into market sentiment, but its usefulness for improving price predictions remains limited.
+
+\section{Data}
+
+\subsection{Corn Prices}
+
+The corn price series used in this study corresponds to the Consumer Price Index (CPI) produced by the National Administrative Department of Statistics (DANE) for the subclass 01110600 - Corn and its derivatives, with 2008 as the base year. The CPI measures the average percentage variation in retail prices of a representative basket of goods and services consumed by households over time. Each month, DANE records the prices of 443 items that compose the consumption basket through data collection operations carried out in 38 cities across the country, visiting major distribution channels such as neighborhood stores, supermarkets, wholesale food markets, large retail chains, and specialized establishments. Data are collected over approximately 20 to 22 working days per month and aggregated using a variant of the Laspeyres index, with geometric averages at the basic level and weights derived from the National Household Budget Survey 2016-2017. Within this structure, the subclass corn and its derivatives captures the evolution of consumer prices for products such as corn grain, corn flour, and precooked corn flour. The CPI series published by DANE is not seasonally adjusted. The historical series is available from January 1990 to January 2026 with monthly frequency; however, to maintain comparability with the other variables used in the analysis and avoid the atypical economic shocks associated with the COVID-19 pandemic, the sample is restricted to January 2004 to December 2019. Rather than using the index in levels, the series is transformed into monthly corn inflation, calculated as the month-to-month percentage change in the index.
+
+A limitation of this measure is already aggregated as an index. Ideally, this study would have used wholesale price microdata from the Agricultural Sector Price and Supply Information System (SIPSA), which records daily prices collected in wholesale markets across the country and includes detailed information on product type, source of collection, capture date, and average, minimum, and maximum prices observed by city. These data have been used in previous studies, such as \cite{beltran_multivariate_2026}, to analyze agricultural price dynamics. However, due to problems in obtaining access authorization from DANE, they could not be incorporated.
+
+\begin{figure}[ht]
+\centering
+\caption{Colombia corn monthly inflation}
+\includegraphics[width=0.5\textwidth]{corn_inf.png}
+\source{Author's calculations using data from DANE Colombia}
+\label{fig:corn_inf}
+\end{figure}
+
+As shown in figure \ref{fig:corn_inf} the monthly corn inflation series exhibits substantial short-term volatility but no clear long-run trend over the sample period. Large positive inflation episodes are visible around 2008 and 2015, when month-to-month increases exceed 10 percent, followed by sharp corrections in subsequent months. These extreme movements reflect temporary shocks in food markets, due to the financial crisis in 2008 and the Venezuela crisis in 2015, rather than persistent inflation dynamics. Outside these episodes, the series shows relatively moderate fluctuations, generally within a range of approximately -2 to 2 percent. Overall, the series appears highly volatile but mean-reverting.
+
+\subsection{Weather}
+
+The weather variable used in this study is maximum air temperature, obtained from the Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), the Colombian government agency responsible for producing and managing scientific and technical information on the country's environment and climate. Temperature is used in levels (degrees Celsius) and is not seasonally adjusted. The temperature data are accessed through the IDEAM Data Cube, a system with satellite imagery datasets which enable detailed analyses of environmental dynamics over time. The variable used is maximum air temperature, defined as the highest temperature recorded at monitoring stations. This measure is particularly relevant for agricultural analysis because high temperatures negatively affect corn production in Colombia, especially during sensitive growth stages.
+
+The full dataset covers the period January 1981 to December 2023. For the purposes of this study, I restrict the sample to January 2004 to December 2019 to match the time coverage of the other variables used in the empirical analysis. The raw data is multidimensional geospatial format and includes information on latitude, longitude, and maximum temperature. To construct the temperature variable used in the analysis, the temperature data are spatially matched with department-level shapefiles provided by the Departamento Administrativo Nacional de Estadística (DANE). This spatial overlay allows the temperature data to be aggregated at the department level. For each department, I compute the maximum recorded temperature within each month. I then restrict the dataset to the main corn-producing departments in Colombia: Meta, Córdoba, Tolima, Valle del Cauca, Sucre, Antioquia, and Huila. Finally, the weather variable used in the analysis corresponds to the maximum monthly temperature observed across these corn-producing departments. One limitation of this dataset is that temperature values are derived from satellite-based observations and interpolated across monitoring stations, which may introduce measurement error in areas with sparse station coverage. Additionally, the aggregation to department-level values may mask local microclimate variation relevant for agricultural production.
+
+\begin{figure}[ht]
+\centering
+\caption{Colombia maximum air temperatures across corn producer regions}
+\includegraphics[width=0.5\textwidth]{weather.png}
+\source{Author's calculations using data from IDEAM Colombia}
+\label{fig:weather}
+\end{figure}
+
+The maximum air temperature series exhibits a clear and regular seasonal pattern over the sample period. Figure \ref{fig:weather} shows that it follows a cyclical annual structure, with recurring peaks and troughs that repeat approximately every twelve months, reflecting Colombia's climatic seasonality across the main corn-producing regions. The series generally fluctuates within a relatively narrow range, between approximately 27.5°C and 33°C, with most observations concentrated around 29-30°C. While the overall level of temperature appears relatively stable over time, occasional higher peaks are observed, particularly around 2005-2006 and again near 2016, when maximum temperatures approach or exceed 31°C. Overall, the temperature data display strong seasonal behavior with moderate short-term variability but remain centered around a stable long-run average and no trend.
+
+\subsection{Google Search Intensity Protests}
+
+The Google Trends time series for the search topic “Protest” in Colombia represents a measure of relative search interest over time. Google Trends constructs this series using a large random sample of Google search queries. The raw search counts are first transformed into a proportion of all searches occurring in a given geographic location and time period. This normalization ensures that the indicator reflects the relative popularity of the topic, not simply the growth in overall internet usage or Google search activity. In other words, the measure captures the fraction of all searches that are associated with the concept “Protest” in Colombia in that month.
+
+After computing this relative share, Google further transforms the data into an indexed scale ranging from 0 to 100, known as the Relative Search Volume (RSV) index. The value 100 corresponds to the highest observed search interest for the topic within the selected geographic region and time window, while other observations are scaled proportionally relative to this maximum. A value of 0 does not necessarily mean that no searches occurred; rather, it indicates either extremely low search activity or insufficient data for Google to report a reliable estimate. Because the series is normalized and indexed, the units should be interpreted as dimensionless index values of search intensity, not counts of searches. Consequently, comparisons across time capture changes in relative attention to the topic “Protest” among Colombian internet users, making the series useful as a proxy for shifts in public interest, awareness, or information demand related to protests. However, since the index is scaled within the chosen period and derived from sampled data, it reflects relative dynamics rather than exact search volumes. The series is used in its raw monthly index form and is not seasonally adjusted.
+
+\begin{figure}[ht]
+\centering
+\caption{Google trends index for searches related to the topic “Protest” in Colombia}
+\includegraphics[width=0.7\textwidth]{gog_protest_ind.png}
+\source{Author's calculations using data from Google Trends}
+\label{fig:gog_protest_ind}
+\end{figure}
+
+Figure \ref{fig:gog_protest_ind} shows that the relative search interest for the topic "Protest", values fluctuate considerably depending on the salience of protest-related events at a given point in time. The largest spike in the series occurs early in the sample period, reaching the maximum index value of 100, indicating the month with the highest relative search intensity within the entire time window. Outside of these peaks, most observations lie within a range of approximately 20 to 40 on the index scale. The series does not display a clear long-run upward or downward trend, nor does it show an obvious seasonal pattern, suggesting that search behavior related to protests is largely driven by episodic political or social events rather than regular cyclical dynamics.
+
+\subsection{U.S. Exports of Corn to Colombia}
+
+The data are sourced from U.S. export statistics compiled by the U.S. Census Bureau, measured in U.S. dollars on a Free on Board (FOB) basis, covering the period from January 2004 to December 2019. U.S. export statistics are constructed from shipment-level records reported through the Automated Export System (AES), which is part of the Automated Commercial Environment administered by U.S. Customs and Border Protection. Exporters or their authorized agents are required to submit Electronic Export Information (EEI) filings for most international shipments, typically when the value of a commodity exceeds \$2,500 per Schedule B classification or when an export license is required. U.S. exports are recorded on a Free Alongside Ship (FAS) basis, capturing the value of goods at the U.S. port of export and excluding international freight and insurance costs. This measurement approach carries an important caveat. Export values do not include transportation and insurance costs beyond the U.S. port of shipment and may omit additional charges not captured in the FAS valuation. 
+
+A limitation of this data is that U.S. exports to Colombia do not represent all of Colombia's corn imports. However, the United States is the primary source of Colombian corn imports, accounting for 68.3\% of yellow corn imports and 100\% of white corn imports (\cite{gerencia_corporativa_de_analitica_e_inteligencia_de_negocios_alisis_2023}), making the use of this series appropriate. This choice was driven by data availability: the main source for import data for Colombia is UN Comtrade. However, it only provides monthly bilateral trade data from 2010 onward, and Colombia's monthly records do not begin until 2014, which would substantially shorten the usable time series.
+
+Differences between export and import statistics may arise from freight costs, insurance charges, exchange rate conversions, and differences in reporting timing between exporting and importing countries. While these discrepancies present challenges when comparing export and import series, they are typically a relatively stable share of shipment value and potential timing differences could be addressed within the model specification.
+
+\begin{figure}[ht]
+\centering
+\caption{U.S. Export value of corn to Colombia}
+\includegraphics[width=0.7\textwidth]{trade.png}
+\source{Author's calculations using data from the U.S. Census Bureau}
+\label{fig:trade}
+\end{figure}
+
+On May 15, 2012, it was implemented the U.S.-Colombia Trade Promotion Agreement, which substantially altered the policy environment governing bilateral agricultural trade. Prior to the agreement, Colombian tariffs on corn imports were administered through a price band system that provided variable protection to domestic producers and effectively limited the competitiveness of U.S. corn in the Colombian market. Following the agreement's entry into force, tariffs were significantly reduced contributing to a sharp increase in the volume and value of U.S. corn shipments to Colombia. This shift is reflected in the behavior of the series shown in Figure \ref{fig:trade}. From 2004 to 2008, export values were relatively low, ranging from 10 and 60 million U.S. dollars per month. Beginning around 2013, however, the series displays a clear increase in both the level and volatility of exports, with several months exceeding 150 million dollars and one spike approaching 240 million dollars. The series transitions from a relatively low and stable export regime in the early years to a higher and more volatile pattern in the later part of the sample, consistent with the structural change in trade policy. This has an important implication, which is that the data-generating process might not be constant across the entire sample, still, dividing the series into pre- and post-agreement periods would limit significantly the number of observations.
+
+\section{Stationarity}
+
+Strict stationarity and weak stationarity are two ways to describe stability in a time series. A series is strictly stationary when its entire probability distribution does not change over time, meaning that the probability of observing any outcome is the same regardless of the period considered; for example, the joint distribution of observations in the 1980s would be identical to that in the 2010s. Because verifying the full probability distribution is difficult in practice, analysts often rely on weak stationarity, which requires three conditions: the series must have a constant and finite mean over time, a constant and finite variance, and a covariance between periods that depends only on the lag between observations rather than on the specific time period. Together, these conditions imply that the statistical behavior of the process remains stable over time. 
+
+\subsection{Corn Prices}
+
+\begin{figure}[ht]
+\centering
+\caption{ACF and PACF Colombia corn monthly inflation}
+\includegraphics[width=1\textwidth]{stev_cornp.png}
+\source{Author's calculations using data from DANE Colombia}
+\label{fig:stev_cornp}
+\end{figure}
+
+The visual inspection of the monthly corn inflation series (Figure \ref{fig:corn_inf}) shows substantial short-term volatility but no clear long-run trend. The series fluctuates around a mean near zero with stable variance, suggesting stationarity. The autocorrelation function (Figure \ref{fig:stev_cornp}) supports this, as autocorrelations decay quickly and become insignificant after a few lags. The Augmented Dickey-Fuller test further confirms stationarity: the test statistic (-9.385) is well below the MacKinnon critical values, allowing rejection of the unit root null. A rule-of-thumb comparison of standard deviations also shows that differencing does not reduce variance, indicating that the series should remain in levels. Taken together, these pieces of evidence indicate that the monthly corn inflation series follows a stationary process.
+
+For model identification, the rapidly decaying ACF and the limited number of significant PACF lags suggest an autoregressive structure. Although visual inspection hinted at possible seasonality, the ACF shows no significant spikes at seasonal lags (12, 24, 36). Therefore, an AR(3) model is a reasonable starting specification.
+
+\subsection{Weather}
+
+\begin{figure}[ht]
+\centering
+\caption{ACF and PACF - Colombia maximum air temperatures across corn producer regions}
+\includegraphics[width=1\textwidth]{stev_weather.png}
+\source{Author's calculations using data from IDEAM Colombia}
+\label{fig:stev_weather}
+\end{figure}
+
+The visual inspection of the maximum air temperature series in corn producing areas (Figure \ref{fig:weather}) reveals a clear and regular seasonal pattern throughout the sample period. Although the series fluctuates around a relatively stable mean near 28 degrees Celsius and exhibits approximately constant variance, the strong seasonal structure suggests that the data may require seasonal modeling. The autocorrelation function (ACF) in Figure \ref{fig:stev_weather} shows a gradual decay along with significant spikes at lags 12, 24, and 36, which is consistent with the presence of seasonal dependence in the data. The Augmented Dickey-Fuller (ADF) test yields a test statistic of -0.155. Since this value is not smaller than the MacKinnon critical values, we fail to reject the null hypothesis of a unit root, suggesting that the series may not be stationary as it is. The rule-of-thumb comparison of standard deviations indicates that differencing does not substantially reduce the variance of the series, suggesting that the non-seasonal component may already be relatively stable. Taken together, these results suggest that the series may be stationary once seasonal dynamics are accounted for.
+
+In terms of model identification, the ACF decays more slowly than the PACF, which is indicative of an autoregressive process. Additionally, the presence of significant spikes at seasonal lags (12, 24, and 36) indicates a seasonal component. Therefore, a reasonable starting model would be a SARIMA(2,0,0)(1,1,0) specification.
+
+\subsection{Google Search Intensity Protests}
+
+\begin{figure}[ht]
+\centering
+\caption{ACF and PACF - Google trends index for searches related to the topic “Protest” in Colombia}
+\includegraphics[width=1\textwidth]{stev_gog_protest_ind.png}
+\source{Author's calculations using data from Google Trends}
+\label{fig:stev_gog_protest_ind}
+\end{figure}
+
+The visual inspection of the Google Trends Index for the topic “Protest” (Figure \ref{fig:gog_protest_ind}) does not reveal a clear long-run upward or downward trend, nor does it show an obvious seasonal pattern. Instead, the series appears to fluctuate around a relatively constant mean, suggesting that search behavior related to protests is largely driven by episodic political or social events rather than regular cyclical dynamics. The autocorrelation function (ACF) (Figure \ref{fig:stev_gog_protest_ind})exhibits a gradual exponential decay, which is consistent with a stationary autoregressive process. The Augmented Dickey-Fuller (ADF) test produces a test statistic of -2.285. Compared to the critical values (-2.58, -1.95, -1.62), the null hypothesis of a unit root can be rejected at the 5\% and 10\% significance levels but not at the 1\% level. This provides moderate evidence that the series is stationary. The rule-of-thumb comparison shows that the variance goes up after taking the first difference. This suggest the series in levels is already stationary. When combined with the visual inspection, the ADF test and the ACF behavior, the overall evidence supports the conclusion that the series is stationarity in levels.
+
+Regarding model identification, the ACF decays more slowly than the PACF, which is indicative of an autoregressive process. Since there is no evidence of seasonal dependence, a reasonable starting point for modeling the series is an AR(3) specification.
+
+\subsection{U.S. Exports of Corn to Colombia}
+
+The visual inspection of the monthly series of U.S. corn exports to Colombia (Figure \ref{fig:trade}) suggests that the series in levels is clearly non-stationary, as both the mean and variance appear to change over time. For this reason, I transformed the series into monthly growth rates by taking the first difference of the logarithm of export values. This transformation was chosen instead of a simple first difference because log differences have a clear economic interpretation as percentage growth rates.
+
+\begin{figure}[ht]
+\centering
+\caption{Monthly growth U.S. Exports of corn to Colombia}
+\includegraphics[width=0.7\textwidth]{trade_g.png}
+\source{Author's calculations using data from the U.S. Census Bureau}
+\label{fig:trade_g}
+\end{figure}
+
+Figure \ref{fig:trade_g} shows the transformed series, which appears visually stationary with a mean close to zero and no clear long-term trend. Some spikes are present during periods of structural change in trade relations between the two countries, particularly around 2012 following the implementation of the U.S.-Colombia Trade Promotion Agreement.
+
+\begin{figure}[ht]
+\centering
+\caption{ACF and PACF - Monthly growth U.S. Exports of corn to Colombia}
+\includegraphics[width=1\textwidth]{stev_trade_g.png}
+\source{Author's calculations using data from the U.S. Census Bureau}
+\label{fig:stev_trade_g}
+\end{figure}
+
+The autocorrelation function (ACF) and partial autocorrelation function (PACF) shown in Figure \ref{fig:stev_trade_g} further support the stationarity of the transformed series. The ACF decays very quickly, with only the first two lags appearing significant.
+
+The Augmented Dickey-Fuller test statistic is -14.670, which is substantially smaller than the relevant critical values, allowing us to strongly reject the null hypothesis of a unit root.
+
+Finally, the rule-of-thumb comparison indicates that additional differencing would not substantially reduce the variance of the series, suggesting that further differencing would lead to overdifferencing. Taken together, these results indicate that the monthly growth rate of U.S. corn exports to Colombia follows a stationary process.
+
+Regarding model identification, the PACF decays more slowly than the ACF, suggesting that the process may follow a moving-average specification. Additionally, the ACF does not show significant spikes at seasonal lags (12, 24, or 36), indicating the absence of seasonal dynamics. Therefore, a reasonable starting model for the series is an MA(3).
+
+\section{Model}
+
+Choose one of your time series. Split the data into a train (1:(T-6)) and test ((T-5):T) set it. Model the training set using the Box-Jenkins methodology (ARIMA). 
+
+Define the model selection criteria you will use to determine the best model and describe its relative strengths/weaknesses.
+
+Evaluate the ACF and PACF of the stationary data to determine what model to tart your analysis with, be specific about why you choose your starting point.
+
+Estimate the starting model and move from general to specific using the ARIMA framework. Provide a table of at least three different models including your ”best” model as indicated by your information criteria. Be detailed in explaining your decision process.
+
+\section{Serial Correlation}
+
+Define serial correlation and how to test for it. Include the appropriate maths in your explanation. Test your models for serial correlation and discuss the results and how they impact the choice of ”best” model.
+
+\section{Forecast}
+
+Using each of the three models you provided in the table, forecast the next six observations of the time series and evaluate the forecast.
+
+You will need to choose a loss function for evaluating the forecast and define it.
+Which model is the better forecast based on your loss function?
+
+\section{Conclusion}
+
+\printbibliography
+\end{document}
